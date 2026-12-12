@@ -52,7 +52,7 @@ Aplikasi menggunakan Laravel 13 untuk validasi, pembacaan CSV, perhitungan jadwa
 
 Formulir jadwal menampilkan FPB, KPK, tanggal pertemuan berikutnya, tiga kunjungan mendatang, serta urutan operasi modulo. Halaman dataset menyediakan pencarian dan pagination. Hasil benchmark dapat diekspor sebagai CSV untuk tabel, JSON untuk sampel mentah dan metadata, serta SVG untuk grafik laporan.
 
-Kode Python kelompok tetap tersedia pada `fpb.py`. Implementasi PHP menambahkan jalur perhitungan untuk aplikasi web tanpa mengubah antarmuka fungsi Python yang telah ada. Globe berputar merupakan ilustrasi antarmuka dan tidak dipakai sebagai sumber data penelitian.
+Kode Python kelompok tetap tersedia pada `fpb.py`. Implementasi PHP menambahkan jalur perhitungan untuk aplikasi web tanpa mengubah antarmuka fungsi Python yang telah ada. Bumi 3D menggunakan citra NASA Blue Marble untuk menyertai penjelasan FPB dan KPK pada beranda.
 
 ## 4. Contoh penyelesaian jadwal
 

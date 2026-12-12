@@ -11,6 +11,7 @@ export default function ScrollGlobe({ onNavigate }) {
     const object = useRef(null);
     const introduction = useRef(null);
     const explanation = useRef(null);
+    const calculation = useRef(null);
 
     useLayoutEffect(() => {
         const element = section.current;
@@ -47,10 +48,17 @@ export default function ScrollGlobe({ onNavigate }) {
 
                 if (reduced) {
                     gsap.set(object.current, { clearProps: "transform" });
-                    gsap.set([introduction.current, explanation.current], {
-                        autoAlpha: 1,
-                        clearProps: "transform",
-                    });
+                    gsap.set(
+                        [
+                            introduction.current,
+                            calculation.current,
+                            explanation.current,
+                        ],
+                        {
+                            autoAlpha: 1,
+                            clearProps: "transform",
+                        },
+                    );
                     return;
                 }
 
@@ -61,7 +69,10 @@ export default function ScrollGlobe({ onNavigate }) {
                     force3D: true,
                 });
                 gsap.set(introduction.current, { autoAlpha: 1, y: 0 });
-                gsap.set(explanation.current, { autoAlpha: 0, y: 36 });
+                gsap.set([calculation.current, explanation.current], {
+                    autoAlpha: 0,
+                    y: 36,
+                });
 
                 const timeline = gsap.timeline({
                     defaults: { ease: "none" },
@@ -79,8 +90,8 @@ export default function ScrollGlobe({ onNavigate }) {
                 timeline
                     .to(
                         introduction.current,
-                        { autoAlpha: 0, y: -48, duration: 0.18 },
-                        0.04,
+                        { autoAlpha: 0, y: -36, duration: 0.1 },
+                        0.12,
                     )
                     .to(
                         object.current,
@@ -105,9 +116,19 @@ export default function ScrollGlobe({ onNavigate }) {
                         0.6,
                     )
                     .to(
+                        calculation.current,
+                        { autoAlpha: 1, y: 0, duration: 0.12 },
+                        0.22,
+                    )
+                    .to(
+                        calculation.current,
+                        { autoAlpha: 0, y: -28, duration: 0.1 },
+                        0.62,
+                    )
+                    .to(
                         explanation.current,
-                        { autoAlpha: 1, y: 0, duration: 0.24 },
-                        0.7,
+                        { autoAlpha: 1, y: 0, duration: 0.18 },
+                        0.72,
                     );
             },
             element,
@@ -155,7 +176,7 @@ export default function ScrollGlobe({ onNavigate }) {
                     ref={introduction}
                     className="globe-copy globe-introduction"
                 >
-                    <p className="globe-eyebrow">JADWAL KONTROL PASIEN</p>
+                    <p className="globe-eyebrow">01 · INTERVAL KONTROL</p>
                     <h2 id="globe-story-title">
                         Dua pasien.
                         <br />
@@ -175,8 +196,35 @@ export default function ScrollGlobe({ onNavigate }) {
                         <Globe suspended={false} />
                     </Suspense>
                 </div>
+                <div ref={calculation} className="globe-copy globe-calculation">
+                    <p className="globe-eyebrow">02 · ALGORITMA EUCLID</p>
+                    <h3>
+                        FPB(6, 8) = <span>2.</span>
+                    </h3>
+                    <ol
+                        className="globe-equations"
+                        aria-label="Langkah perhitungan Euclid"
+                    >
+                        <li>
+                            <span>6 mod 8</span>
+                            <strong>= 6</strong>
+                        </li>
+                        <li>
+                            <span>8 mod 6</span>
+                            <strong>= 2</strong>
+                        </li>
+                        <li>
+                            <span>6 mod 2</span>
+                            <strong>= 0</strong>
+                        </li>
+                    </ol>
+                    <p className="globe-description">
+                        Sisa pembagian menjadi nol. Pembagi terakhirnya, 2,
+                        adalah FPB kedua interval.
+                    </p>
+                </div>
                 <div ref={explanation} className="globe-copy globe-explanation">
-                    <p className="globe-eyebrow">PERTEMUAN DUA SIKLUS</p>
+                    <p className="globe-eyebrow">03 · JADWAL BERSAMA</p>
                     <h3>
                         6 hari dan 8 hari.
                         <br />
