@@ -197,31 +197,46 @@ export default function ScrollGlobe({ onNavigate }) {
                     </Suspense>
                 </div>
                 <div ref={calculation} className="globe-copy globe-calculation">
-                    <p className="globe-eyebrow">02 · ALGORITMA EUCLID</p>
-                    <h3>
-                        FPB(6, 8) = <span>2.</span>
-                    </h3>
-                    <ol
-                        className="globe-equations"
-                        aria-label="Langkah perhitungan Euclid"
-                    >
-                        <li>
-                            <span>6 mod 8</span>
-                            <strong>= 6</strong>
-                        </li>
-                        <li>
-                            <span>8 mod 6</span>
-                            <strong>= 2</strong>
-                        </li>
-                        <li>
-                            <span>6 mod 2</span>
-                            <strong>= 0</strong>
-                        </li>
-                    </ol>
-                    <p className="globe-description">
-                        Sisa pembagian menjadi nol. Pembagi terakhirnya, 2,
-                        adalah FPB kedua interval.
-                    </p>
+                    <div className="note-toolbar">
+                        <div
+                            className="note-window-controls"
+                            aria-hidden="true"
+                        >
+                            <i />
+                            <i />
+                            <i />
+                        </div>
+                        <span>Catatan Euclid</span>
+                    </div>
+                    <div className="note-content">
+                        <p className="note-label">
+                            Faktor persekutuan terbesar
+                        </p>
+                        <h3>
+                            FPB(6, 8) <span>= 2</span>
+                        </h3>
+                        <ol
+                            className="globe-equations"
+                            aria-label="Langkah perhitungan Euclid"
+                        >
+                            <li>
+                                <span>6 mod 8</span>
+                                <strong>= 6</strong>
+                            </li>
+                            <li>
+                                <span>8 mod 6</span>
+                                <strong>= 2</strong>
+                            </li>
+                            <li>
+                                <span>6 mod 2</span>
+                                <strong>= 0</strong>
+                            </li>
+                        </ol>
+                        <p className="globe-description">
+                            Berhenti saat sisa pembagian menjadi 0. Pembagi
+                            terakhir, 2, adalah FPB kedua interval.
+                        </p>
+                    </div>
                 </div>
                 <div ref={explanation} className="globe-copy globe-explanation">
                     <p className="globe-eyebrow">03 · JADWAL BERSAMA</p>

@@ -951,45 +951,107 @@ html {
 }
 
 .globe-calculation {
-    width: 390px;
-    margin-top: -185px;
-    padding: 30px;
-    border-left: 2px solid #8de1df;
-    border-radius: 0 14px 14px 0;
-    background: rgba(7, 24, 39, 0.9);
+    width: 380px;
+    margin-top: -160px;
+    padding: 0;
+    border: 1px solid #d7d7dc;
+    border-radius: 13px;
+    background: #fff;
+    color: #1d1d1f;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.16);
+    overflow: hidden;
     opacity: 0;
     visibility: hidden;
 }
 
+.note-toolbar {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 43px;
+    border-bottom: 1px solid #e8e8ed;
+    background: #f8f8fa;
+    color: #727278;
+    font-size: 11px;
+    letter-spacing: -0.01em;
+}
+
+.note-window-controls {
+    position: absolute;
+    left: 15px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.note-window-controls i {
+    width: 11px;
+    height: 11px;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 50%;
+    background: #ff5f57;
+}
+
+.note-window-controls i:nth-child(2) {
+    background: #febc2e;
+}
+
+.note-window-controls i:nth-child(3) {
+    background: #28c840;
+}
+
+.note-content {
+    padding: 27px 29px 29px;
+}
+
+.note-label {
+    margin-bottom: 9px;
+    font-size: 11px;
+    color: #86868b;
+}
+
 .globe-calculation h3 {
-    font-size: 36px;
+    font-size: 26px;
+    font-weight: 500;
+    letter-spacing: -0.035em;
+    color: #1d1d1f;
+}
+
+.globe-calculation h3 span {
+    color: #1d1d1f;
 }
 
 .globe-equations {
     list-style: none;
     padding: 0;
-    margin: 22px 0 0;
-    font-size: 18px;
-    color: #d6e6ee;
+    margin: 23px 0 0;
+    font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #515154;
     font-variant-numeric: tabular-nums;
 }
 
 .globe-equations li {
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    padding: 9px 0;
-    border-bottom: 1px solid #8ac9d822;
+    gap: 20px;
+    padding: 5px 0;
 }
 
 .globe-equations strong {
-    color: #8de1df;
-    font-weight: 500;
+    color: #1d1d1f;
+    font-weight: 400;
 }
 
 .globe-calculation .globe-description {
-    margin-top: 20px;
-    font-size: 13px;
+    margin-top: 23px;
+    padding-top: 18px;
+    border-top: 1px solid #ececf0;
+    color: #727278;
+    font-size: 12px;
+    line-height: 1.7;
 }
 
 .earth-image-fallback {
@@ -1001,15 +1063,18 @@ html {
 @media (max-width: 700px) {
     .globe-calculation {
         width: calc(100% - 48px);
-        padding: 20px 22px;
+        padding: 0;
         margin-top: 0;
     }
+    .note-content {
+        padding: 22px;
+    }
     .globe-calculation h3 {
-        font-size: 29px;
+        font-size: 25px;
     }
     .globe-equations {
-        margin-top: 14px;
-        font-size: 15px;
+        margin-top: 20px;
+        font-size: 13px;
     }
     .globe-equations li {
         padding: 6px 0;
