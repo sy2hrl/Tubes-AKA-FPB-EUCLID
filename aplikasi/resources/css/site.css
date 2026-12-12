@@ -1349,3 +1349,132 @@ html {
         display: none;
     }
 }
+
+
+:root {
+    --blue: #016a71;
+    --muted: #475d65;
+    --line: #eaeced;
+    --ink: #0b2833;
+    --serif: "Iowan Old Style", "Palatino Linotype", Charter, Georgia, serif;
+    color: var(--ink);
+    background: #fbfbfb;
+}
+
+.primary {
+    background: #252525;
+    color: #fbfbfb;
+}
+
+.primary:hover {
+    background: #0b2833;
+}
+
+.home-hero h1,
+.home-section-heading h2,
+.story h3,
+.section-intro h1,
+.globe-introduction h2,
+.globe-explanation h3 {
+    font-family: var(--serif);
+    font-weight: 400;
+    letter-spacing: -0.015em;
+}
+
+.home-hero h1 {
+    font-size: 52px;
+    line-height: 1.1;
+    color: var(--ink);
+}
+
+.home-hero h1 > span {
+    color: #475d65;
+}
+
+.home-section-heading h2,
+.story h3 {
+    color: var(--ink);
+}
+
+.home-hero-copy > p:not(.home-kicker),
+.home-section-heading > p,
+.story-content > p:not(.home-kicker) {
+    color: #475d65;
+}
+
+.home-hero {
+    background: #f3f3f3;
+}
+
+.home-actions {
+    background: #fbfbfb;
+    border-bottom: 1px solid #eaeced;
+}
+
+.home-actions button,
+.home-actions button:nth-child(2),
+.home-actions button:nth-child(3) {
+    background: #f3f3f3;
+    color: var(--ink);
+    border: 1px solid #eaeced;
+    border-radius: 12px;
+    transition: background 160ms;
+}
+
+.home-actions button:nth-child(1) {
+    background: #252525;
+    color: #fbfbfb;
+    border-color: #252525;
+}
+
+.home-actions button:hover {
+    transform: none;
+    filter: none;
+    background: #ebebeb;
+}
+
+.home-actions button:nth-child(1):hover {
+    background: #0b2833;
+}
+
+.story-link {
+    color: #016a71;
+}
+
+.story-photo {
+    border: 1px solid #eaeced;
+}
+
+.panel,
+.table-panel {
+    border-color: #eaeced;
+}
+
+.eyebrow,
+.home-kicker {
+    color: #016a71;
+}
+
+.site-navigation button.active {
+    color: var(--ink);
+}
+
+.globe-introduction h2 span,
+.globe-explanation h3 span {
+    color: #8fd0d6;
+}
+
+.site-navigation button:hover,
+.site-navigation button.active {
+    color: var(--ink);
+}
+
+.site-navigation button.active {
+    border-color: var(--ink);
+}
+
+.utility-bar {
+    background: #f3f3f3;
+    border-bottom-color: #eaeced;
+    color: #475d65;
+}

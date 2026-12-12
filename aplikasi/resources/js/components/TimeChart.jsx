@@ -43,13 +43,13 @@ export default function TimeChart({ rows }) {
         {
             key: "iterative_ms",
             name: "Iteratif",
-            color: "#0066cc",
+            color: "#016a71",
             dash: undefined,
         },
         {
             key: "recursive_ms",
             name: "Rekursif",
-            color: "#6e6e73",
+            color: "#475d65",
             dash: "7 5",
         },
     ];
@@ -118,7 +118,7 @@ export default function TimeChart({ rows }) {
                     {scale === "log" ? "logaritmik" : "linear"}. Detail angka
                     tersedia pada tabel perbandingan.
                 </desc>
-                <text x={left} y="19" fontSize="12" fill="#6e6e73">
+                <text x={left} y="19" fontSize="12" fill="#475d65">
                     Median waktu (ms)
                 </text>
                 <line
@@ -126,10 +126,10 @@ export default function TimeChart({ rows }) {
                     x2="640"
                     y1="15"
                     y2="15"
-                    stroke="#0066cc"
+                    stroke="#016a71"
                     strokeWidth="2"
                 />
-                <text x="648" y="19" fontSize="12" fill="#6e6e73">
+                <text x="648" y="19" fontSize="12" fill="#475d65">
                     Iteratif
                 </text>
                 <line
@@ -137,11 +137,11 @@ export default function TimeChart({ rows }) {
                     x2="740"
                     y1="15"
                     y2="15"
-                    stroke="#6e6e73"
+                    stroke="#475d65"
                     strokeWidth="2"
                     strokeDasharray="5 3"
                 />
-                <text x="748" y="19" fontSize="12" fill="#6e6e73">
+                <text x="748" y="19" fontSize="12" fill="#475d65">
                     Rekursif
                 </text>
                 {Array.from({ length: 5 }, (_, index) => {
@@ -160,7 +160,7 @@ export default function TimeChart({ rows }) {
                                 y={y(value) + 4}
                                 textAnchor="end"
                                 fontSize="11"
-                                fill="#6e6e73"
+                                fill="#475d65"
                             >
                                 {value.toLocaleString("id-ID", {
                                     maximumSignificantDigits: 3,
@@ -176,7 +176,7 @@ export default function TimeChart({ rows }) {
                         y={height - bottom + 25}
                         textAnchor="middle"
                         fontSize="11"
-                        fill="#6e6e73"
+                        fill="#475d65"
                     >
                         {Math.round(value).toLocaleString("id-ID")}
                     </text>
@@ -186,7 +186,7 @@ export default function TimeChart({ rows }) {
                     y={height - 9}
                     textAnchor="middle"
                     fontSize="12"
-                    fill="#6e6e73"
+                    fill="#475d65"
                 >
                     Jumlah pasangan N ·{" "}
                     {scale === "log" ? "skala logaritmik" : "skala linear"}
