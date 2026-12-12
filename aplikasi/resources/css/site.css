@@ -1198,3 +1198,112 @@ html {
         transform: none;
     }
 }
+
+.globe-sticky::before,
+.globe-sticky::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.globe-sticky::before {
+    background-image:
+        radial-gradient(circle, #dff4ff 0 1.4px, transparent 2px),
+        radial-gradient(circle, #8fd6e0 0 1.2px, transparent 2px),
+        radial-gradient(circle, #ffffff 0 1px, transparent 1.6px);
+    background-size:
+        230px 190px,
+        310px 270px,
+        170px 150px;
+    background-position:
+        14px 40px,
+        120px 150px,
+        60px 100px;
+    opacity: 0.55;
+    animation: star-twinkle 5.5s ease-in-out infinite alternate;
+    animation-play-state: var(--globe-animation-state, paused);
+}
+
+.globe-sticky::after {
+    background:
+        radial-gradient(
+            ellipse 38% 46% at 22% 78%,
+            rgba(8, 127, 140, 0.22),
+            transparent 70%
+        ),
+        radial-gradient(
+            ellipse 34% 42% at 82% 24%,
+            rgba(10, 91, 196, 0.24),
+            transparent 70%
+        );
+    animation: glow-breathe 9s ease-in-out infinite alternate;
+    animation-play-state: var(--globe-animation-state, paused);
+}
+
+.orbit-plane::before,
+.orbit-plane::after {
+    content: "";
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    margin: -6px 0 0 -6px;
+    border-radius: 50%;
+}
+
+.orbit-one::before {
+    left: 50%;
+    top: 0;
+    background: #7fd8e4;
+    box-shadow:
+        0 0 0 5px rgba(127, 216, 228, 0.16),
+        0 0 18px 4px rgba(127, 216, 228, 0.55);
+}
+
+.orbit-one::after {
+    left: 50%;
+    top: 100%;
+    width: 9px;
+    height: 9px;
+    margin: -4px 0 0 -4px;
+    background: #f1f7ff;
+    box-shadow: 0 0 14px 3px rgba(241, 247, 255, 0.45);
+}
+
+.orbit-two::before {
+    left: 0;
+    top: 50%;
+    background: #ff9db4;
+    box-shadow:
+        0 0 0 5px rgba(255, 157, 180, 0.15),
+        0 0 18px 4px rgba(255, 157, 180, 0.5);
+}
+
+.orbit-two::after {
+    left: 100%;
+    top: 50%;
+    width: 8px;
+    height: 8px;
+    margin: -4px 0 0 -4px;
+    background: #a9c8ff;
+    box-shadow: 0 0 14px 3px rgba(169, 200, 255, 0.45);
+}
+
+@keyframes star-twinkle {
+    from {
+        opacity: 0.25;
+    }
+    to {
+        opacity: 0.8;
+    }
+}
+
+@keyframes glow-breathe {
+    from {
+        opacity: 0.55;
+    }
+    to {
+        opacity: 1;
+    }
+}
