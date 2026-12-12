@@ -40,7 +40,7 @@ Untuk mengubah tampilan, jalankan `npm run dev` pada terminal kedua. Perintah in
 | Tabel perbandingan waktu | Median durasi kedua metode, kesesuaian hasil, dan rasio waktu |
 | Grafik waktu | Grafik SVG dengan pilihan sumbu N linear atau logaritmik |
 
-Fitur pendukung: tanggal kontrol bersama, tiga kunjungan mendatang, langkah Euclid, pencarian dan halaman dataset, ekspor CSV/JSON/SVG, serta antarmuka responsif. Beranda memiliki smart navbar, smooth scrolling native, Bumi bertekstur NASA Blue Marble di tengah halaman dengan zoom mengikuti scroll dan latar orbit. Narasi GSAP menjelaskan interval kontrol, operasi Euclid saat zoom, serta KPK untuk menentukan pertemuan berikutnya. Rotasi berhenti ketika beranda tidak aktif, globe keluar layar, tab browser tersembunyi, atau sistem mengaktifkan pengurangan gerakan.
+Fitur pendukung: tanggal kontrol bersama, tiga kunjungan mendatang, langkah Euclid, pencarian dan halaman dataset, ekspor CSV/JSON/SVG, serta antarmuka responsif. Beranda memiliki hero dengan empat foto yang bergantian otomatis (crossfade dan zoom pelan, berhenti saat kursor di atas foto atau tab tidak aktif), smart navbar, smooth scrolling native, Bumi bertekstur NASA Blue Marble di tengah halaman dengan zoom mengikuti scroll dan latar orbit. Narasi GSAP menjelaskan interval kontrol, operasi Euclid saat zoom, serta KPK untuk menentukan pertemuan berikutnya. Rotasi berhenti ketika beranda tidak aktif, globe keluar layar, tab browser tersembunyi, atau sistem mengaktifkan pengurangan gerakan.
 
 ## Contoh penggunaan
 

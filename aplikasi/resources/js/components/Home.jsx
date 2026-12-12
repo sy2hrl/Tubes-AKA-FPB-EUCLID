@@ -1,18 +1,12 @@
 import React from "react";
 import ScrollGlobe from "./ScrollGlobe";
+import HeroSlides from "./HeroSlides";
 
 export default function Home({ onNavigate, patientCount }) {
     return (
         <>
             <section className="home-hero" aria-labelledby="home-title">
-                <img
-                    className="home-hero-photo"
-                    src="/images/konsultasi-pasien.jpg"
-                    width="1800"
-                    height="1200"
-                    alt="Dokter dan pasien saat konsultasi di ruang pemeriksaan"
-                    fetchPriority="high"
-                />
+                <HeroSlides />
                 <div className="home-hero-inner">
                     <div className="home-hero-copy">
                         <h1 id="home-title">
