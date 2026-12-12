@@ -320,7 +320,7 @@ export default function ScrollGlobe({ onNavigate }) {
                     className="globe-timeline"
                     aria-hidden="true"
                 >
-                    <p className="globe-timeline-title">Garis waktu · 24 hari</p>
+                    <p className="globe-timeline-title">Garis waktu, 24 hari pertama</p>
                     {[
                         ["a", "Pasien A", 6, [6, 12, 18, 24]],
                         ["b", "Pasien B", 8, [8, 16, 24]],
