@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { formatDate, request } from "../api";
 
 export default function Schedule({ patients }) {
@@ -14,15 +14,47 @@ export default function Schedule({ patients }) {
     const [busy, setBusy] = useState(false);
     const [error, setError] = useState("");
 
+    useEffect(() => {
+        const a = Number(form.interval_a);
+        const b = Number(form.interval_b);
+        const valid =
+            Number.isInteger(a) &&
+            Number.isInteger(b) &&
+            a >= 1 &&
+            a <= 365 &&
+            b >= 1 &&
+            b <= 365 &&
+            /^\d{4}-\d{2}-\d{2}$/.test(form.baseline) &&
+            form.patient_a !== form.patient_b;
+        if (!valid) return undefined;
+        let cancelled = false;
+        const timer = setTimeout(async () => {
+            setBusy(true);
+            try {
+                const next = await request("schedule", form);
+                if (!cancelled) {
+                    setResult(next);
+                    setError("");
+                }
+            } catch (failure) {
+                if (!cancelled) setError(failure.message);
+            } finally {
+                if (!cancelled) setBusy(false);
+            }
+        }, 250);
+        return () => {
+            cancelled = true;
+            clearTimeout(timer);
+        };
+    }, [form]);
+
     function change(key, value) {
-        setResult(null);
         setError("");
         setForm((current) => ({ ...current, [key]: value }));
     }
 
     function selectPatient(key, intervalKey, value) {
         const patient = patients.find((item) => item.id === value);
-        setResult(null);
         setForm((current) => ({
             ...current,
             [key]: value,
@@ -190,7 +222,7 @@ export default function Schedule({ patients }) {
                     )}
                 </form>
                 <div
-                    className="panel schedule-result"
+                    className={`panel schedule-result${busy && result ? " is-updating" : ""}`}
                     aria-live="polite"
                     aria-busy={busy}
                 >
@@ -199,7 +231,7 @@ export default function Schedule({ patients }) {
                             <span className="eyebrow">
                                 Kontrol bersama berikutnya
                             </span>
-                            <h3 className="result-date">
+                            <h3 className="result-date" key={result.dates[0]}>
                                 {formatDate(result.dates[0])}
                             </h3>
                             <p className="muted">

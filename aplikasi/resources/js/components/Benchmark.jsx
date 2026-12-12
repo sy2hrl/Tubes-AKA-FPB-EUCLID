@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { download, formatTime, request } from "../api";
 import TimeChart from "./TimeChart";
 
@@ -8,8 +8,16 @@ export default function Benchmark({ result, setResult }) {
     const [busy, setBusy] = useState(false);
     const [error, setError] = useState("");
 
+    const autoStarted = useRef(false);
+
+    useEffect(() => {
+        if (result || autoStarted.current) return;
+        autoStarted.current = true;
+        run();
+    }, []);
+
     async function run(event) {
-        event.preventDefault();
+        event?.preventDefault();
         const values = sizes.split(",").map((value) => value.trim());
         if (
             values.length < 2 ||
@@ -255,15 +263,30 @@ export default function Benchmark({ result, setResult }) {
                         </details>
                     </>
                 ) : (
-                    <section className="panel empty-benchmark">
-                        <span className="eyebrow">Belum ada pengukuran</span>
-                        <h3>Tabel dan grafik akan muncul di sini.</h3>
+                    <section
+                        className="panel empty-benchmark is-measuring"
+                        role="status"
+                    >
+                        <span className="eyebrow">
+                            {busy ? "Sedang mengukur" : "Belum ada pengukuran"}
+                        </span>
+                        <h3>
+                            {busy
+                                ? "Menjalankan kedua algoritma…"
+                                : "Tabel dan grafik akan muncul di sini."}
+                        </h3>
+                        <div className="measure-bars" aria-hidden="true">
+                            <i />
+                            <i />
+                            <i />
+                            <i />
+                            <i />
+                            <i />
+                        </div>
                         <p>
-                            Jalankan pengujian untuk membandingkan kedua
-                            algoritma.
-                            <br />
-                            Hasil dapat diunduh untuk melengkapi laporan
-                            kelompok.
+                            {busy
+                                ? "Iteratif dan rekursif diuji dengan masukan yang sama."
+                                : "Jalankan pengujian untuk membandingkan kedua algoritma."}
                         </p>
                     </section>
                 )}
