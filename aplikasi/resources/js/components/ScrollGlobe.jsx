@@ -20,6 +20,7 @@ export default function ScrollGlobe({ onNavigate }) {
     const explanation = useRef(null);
     const calculation = useRef(null);
     const timelineCard = useRef(null);
+    const stepsCopy = useRef(null);
 
     useLayoutEffect(() => {
         const element = section.current;
@@ -82,6 +83,7 @@ export default function ScrollGlobe({ onNavigate }) {
                             calculation.current,
                             explanation.current,
                             timelineCard.current,
+                            stepsCopy.current,
                         ],
                         {
                             autoAlpha: 1,
@@ -120,7 +122,12 @@ export default function ScrollGlobe({ onNavigate }) {
                 }
                 gsap.set(introduction.current, { autoAlpha: 1, y: 0 });
                 gsap.set(
-                    [calculation.current, explanation.current, timelineCard.current],
+                    [
+                        calculation.current,
+                        explanation.current,
+                        timelineCard.current,
+                        stepsCopy.current,
+                    ],
                     {
                         autoAlpha: 0,
                         y: 36,
@@ -196,6 +203,16 @@ export default function ScrollGlobe({ onNavigate }) {
                     .to(
                         timelineCard.current,
                         { autoAlpha: 0, y: -28, duration: 0.1 },
+                        0.62,
+                    )
+                    .to(
+                        stepsCopy.current,
+                        { autoAlpha: 1, y: 0, duration: 0.12 },
+                        0.24,
+                    )
+                    .to(
+                        stepsCopy.current,
+                        { autoAlpha: 0, y: -20, duration: 0.1 },
                         0.62,
                     )
                     .to(
@@ -314,6 +331,20 @@ export default function ScrollGlobe({ onNavigate }) {
                             terakhir, 2, adalah FPB kedua interval.
                         </p>
                     </div>
+                </div>
+                <div ref={stepsCopy} className="globe-steps" aria-hidden="true">
+                    <p className="globe-eyebrow">02 · LANGKAH EUCLID</p>
+                    <p className="globe-steps-line">
+                        <span>FPB(6, 8)</span>
+                        <i>→</i>
+                        <span>FPB(8, 6)</span>
+                        <i>→</i>
+                        <span>FPB(6, 2)</span>
+                        <i>→</i>
+                        <span>
+                            FPB(2, 0) <b>= 2</b>
+                        </span>
+                    </p>
                 </div>
                 <div
                     ref={timelineCard}
