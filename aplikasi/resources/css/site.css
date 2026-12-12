@@ -1307,3 +1307,153 @@ html {
         opacity: 1;
     }
 }
+
+.globe-timeline {
+    position: absolute;
+    right: max(24px, 4vw);
+    top: 24%;
+    width: min(300px, 24vw);
+    padding: 18px 20px 20px;
+    border: 1px solid rgba(143, 214, 224, 0.22);
+    border-radius: 16px;
+    background: rgba(12, 36, 56, 0.62);
+    color: #dff0f6;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.globe-timeline-title {
+    margin: 0 0 16px;
+    font-size: 0.74rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #8fd6e0;
+}
+
+.tl-track {
+    margin-bottom: 22px;
+}
+
+.tl-label {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    font-size: 0.82rem;
+    font-weight: 600;
+}
+
+.tl-label b {
+    font-weight: 400;
+    opacity: 0.65;
+}
+
+.tl-line {
+    position: relative;
+    height: 2px;
+    margin: 0 10px 0 0;
+    background: rgba(255, 255, 255, 0.16);
+}
+
+.tl-line::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--tl-color);
+    transform-origin: left;
+    animation: tl-sweep 6s ease-in-out infinite;
+    animation-play-state: var(--globe-animation-state, paused);
+}
+
+.tl-line i {
+    position: absolute;
+    left: calc(var(--p) * 100%);
+    top: 50%;
+    width: 10px;
+    height: 10px;
+    margin: -5px 0 0 -5px;
+    border-radius: 50%;
+    background: var(--tl-color);
+    animation: tl-pop 6s ease-out infinite;
+    animation-delay: var(--d);
+    animation-play-state: var(--globe-animation-state, paused);
+}
+
+.tl-line em {
+    position: absolute;
+    top: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.68rem;
+    font-style: normal;
+    opacity: 0.6;
+}
+
+.tl-a {
+    --tl-color: #7fd8e4;
+    margin-bottom: 34px;
+}
+
+.tl-b {
+    --tl-color: #ff9db4;
+    margin-bottom: 30px;
+}
+
+.tl-meet {
+    margin: 0;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: #f1f7ff;
+    animation: tl-label-glow 6s ease-in-out infinite;
+    animation-play-state: var(--globe-animation-state, paused);
+}
+
+@keyframes tl-sweep {
+    0% {
+        transform: scaleX(0);
+        opacity: 1;
+    }
+    90% {
+        transform: scaleX(1);
+        opacity: 1;
+    }
+    100% {
+        transform: scaleX(1);
+        opacity: 0;
+    }
+}
+
+@keyframes tl-pop {
+    0% {
+        transform: scale(0.6);
+        box-shadow: 0 0 0 0 var(--tl-color);
+    }
+    6% {
+        transform: scale(1.5);
+        box-shadow: 0 0 0 7px transparent;
+    }
+    14%,
+    100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 transparent;
+    }
+}
+
+@keyframes tl-label-glow {
+    0%,
+    80% {
+        opacity: 0.45;
+    }
+    92%,
+    100% {
+        opacity: 1;
+    }
+}
+
+@media (max-width: 1100px), (prefers-reduced-motion: reduce) {
+    .globe-timeline {
+        display: none;
+    }
+}

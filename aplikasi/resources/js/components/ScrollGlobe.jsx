@@ -19,6 +19,7 @@ export default function ScrollGlobe({ onNavigate }) {
     const introduction = useRef(null);
     const explanation = useRef(null);
     const calculation = useRef(null);
+    const timelineCard = useRef(null);
 
     useLayoutEffect(() => {
         const element = section.current;
@@ -80,6 +81,7 @@ export default function ScrollGlobe({ onNavigate }) {
                             introduction.current,
                             calculation.current,
                             explanation.current,
+                            timelineCard.current,
                         ],
                         {
                             autoAlpha: 1,
@@ -117,10 +119,13 @@ export default function ScrollGlobe({ onNavigate }) {
                     return Math.min(percent, (travel / size) * 100);
                 }
                 gsap.set(introduction.current, { autoAlpha: 1, y: 0 });
-                gsap.set([calculation.current, explanation.current], {
-                    autoAlpha: 0,
-                    y: 36,
-                });
+                gsap.set(
+                    [calculation.current, explanation.current, timelineCard.current],
+                    {
+                        autoAlpha: 0,
+                        y: 36,
+                    },
+                );
 
                 const timeline = gsap.timeline({
                     defaults: { ease: "none" },
@@ -180,6 +185,16 @@ export default function ScrollGlobe({ onNavigate }) {
                     )
                     .to(
                         calculation.current,
+                        { autoAlpha: 0, y: -28, duration: 0.1 },
+                        0.62,
+                    )
+                    .to(
+                        timelineCard.current,
+                        { autoAlpha: 1, y: 0, duration: 0.12 },
+                        0.26,
+                    )
+                    .to(
+                        timelineCard.current,
                         { autoAlpha: 0, y: -28, duration: 0.1 },
                         0.62,
                     )
@@ -299,6 +314,39 @@ export default function ScrollGlobe({ onNavigate }) {
                             terakhir, 2, adalah FPB kedua interval.
                         </p>
                     </div>
+                </div>
+                <div
+                    ref={timelineCard}
+                    className="globe-timeline"
+                    aria-hidden="true"
+                >
+                    <p className="globe-timeline-title">Garis waktu · 24 hari</p>
+                    {[
+                        ["a", "Pasien A", 6, [6, 12, 18, 24]],
+                        ["b", "Pasien B", 8, [8, 16, 24]],
+                    ].map(([key, label, step, days]) => (
+                        <div className={`tl-track tl-${key}`} key={key}>
+                            <span className="tl-label">
+                                {label}
+                                <b>tiap {step} hari</b>
+                            </span>
+                            <div className="tl-line">
+                                {days.map((day) => (
+                                    <i
+                                        key={day}
+                                        className={day === 24 ? "tl-meet-dot" : ""}
+                                        style={{
+                                            "--p": day / 24,
+                                            "--d": `${(day / 24) * 5.4}s`,
+                                        }}
+                                    >
+                                        <em>{day}</em>
+                                    </i>
+                                ))}
+                            </div>
+                        </div>
+                    ))}
+                    <p className="tl-meet">Bertemu di hari ke-24</p>
                 </div>
                 <div ref={explanation} className="globe-copy globe-explanation">
                     <p className="globe-eyebrow">03 · JADWAL BERSAMA</p>
