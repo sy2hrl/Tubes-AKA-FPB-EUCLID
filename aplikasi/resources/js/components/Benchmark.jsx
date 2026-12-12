@@ -212,7 +212,7 @@ export default function Benchmark({ result, setResult }) {
                                                 </td>
                                                 <td className="numeric">
                                                     {row.iterative_ms > 0
-                                                        ? `${(row.recursive_ms / row.iterative_ms).toFixed(2)}×`
+                                                        ? `${(row.recursive_ms / row.iterative_ms).toLocaleString("id-ID", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}×`
                                                         : "—"}
                                                 </td>
                                                 <td>
