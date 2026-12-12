@@ -68,7 +68,6 @@ export default function TimeChart({ rows }) {
         <section className="panel chart-panel" aria-labelledby="chart-title">
             <div className="panel-heading">
                 <div>
-                    <span className="eyebrow">Visualisasi</span>
                     <h3 id="chart-title">Waktu terhadap ukuran masukan.</h3>
                 </div>
                 <button

@@ -270,7 +270,6 @@ export default function ScrollGlobe({ onNavigate }) {
                     ref={introduction}
                     className="globe-copy globe-introduction"
                 >
-                    <p className="globe-eyebrow">01 · INTERVAL KONTROL</p>
                     <h2 id="globe-story-title">
                         Dua pasien.
                         <br />
@@ -333,7 +332,6 @@ export default function ScrollGlobe({ onNavigate }) {
                     </div>
                 </div>
                 <div ref={stepsCopy} className="globe-steps" aria-hidden="true">
-                    <p className="globe-eyebrow">02 · LANGKAH EUCLID</p>
                     <p className="globe-steps-line">
                         <span>FPB(6, 8)</span>
                         <i>→</i>
@@ -380,7 +378,6 @@ export default function ScrollGlobe({ onNavigate }) {
                     <p className="tl-meet">Bertemu di hari ke-24</p>
                 </div>
                 <div ref={explanation} className="globe-copy globe-explanation">
-                    <p className="globe-eyebrow">03 · JADWAL BERSAMA</p>
                     <h3>
                         6 hari dan 8 hari.
                         <br />

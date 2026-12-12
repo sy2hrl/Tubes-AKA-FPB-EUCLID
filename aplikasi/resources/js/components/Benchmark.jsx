@@ -75,7 +75,6 @@ export default function Benchmark({ result, setResult }) {
         <>
             <div className="section-intro">
                 <div>
-                    <span className="eyebrow">Eksperimen</span>
                     <h1>Bandingkan iteratif dan rekursif.</h1>
                 </div>
                 <p>
@@ -170,9 +169,6 @@ export default function Benchmark({ result, setResult }) {
                         <section className="panel table-panel">
                             <div className="panel-heading">
                                 <div>
-                                    <span className="eyebrow">
-                                        Hasil pengukuran
-                                    </span>
                                     <h3>Perbandingan waktu eksekusi.</h3>
                                 </div>
                                 <span className="muted table-unit">

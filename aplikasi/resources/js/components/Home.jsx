@@ -15,9 +15,6 @@ export default function Home({ onNavigate, patientCount }) {
                 />
                 <div className="home-hero-inner">
                     <div className="home-hero-copy">
-                        <p className="home-kicker">
-                            STUDI KASUS PENJADWALAN PASIEN
-                        </p>
                         <h1 id="home-title">
                             Jadwal kontrol.
                             <br />
@@ -64,7 +61,6 @@ export default function Home({ onNavigate, patientCount }) {
             >
                 <div className="home-section-heading">
                     <div>
-                        <p className="home-kicker">DATA & PERHITUNGAN</p>
                         <h2 id="stories-title">
                             Dari catatan pasien
                             <br />
@@ -88,7 +84,6 @@ export default function Home({ onNavigate, patientCount }) {
                             />
                         </div>
                         <div className="story-content">
-                            <p className="home-kicker">DATASET PASIEN</p>
                             <h3>
                                 {patientCount} sampel.
                                 <br />
@@ -120,7 +115,6 @@ export default function Home({ onNavigate, patientCount }) {
                             />
                         </div>
                         <div className="story-content">
-                            <p className="home-kicker">ITERATIF & REKURSIF</p>
                             <h3>
                                 Hasil yang sama.
                                 <br />

@@ -79,7 +79,6 @@ export default function Schedule({ patients }) {
         <>
             <div className="section-intro">
                 <div>
-                    <span className="eyebrow">Studi kasus</span>
                     <h1>Tentukan jadwal kontrol bersama.</h1>
                 </div>
                 <p>
@@ -319,7 +318,6 @@ export default function Schedule({ patients }) {
             </div>
             <aside className="case-story">
                 <div>
-                    <span className="eyebrow">Konteks studi kasus</span>
                     <h3>Data pasien. Interval yang bisa disimulasikan.</h3>
                     <p>
                         Nama dan data pasien mengikuti 100 sampel Healthcare

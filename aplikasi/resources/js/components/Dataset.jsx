@@ -24,7 +24,6 @@ export default function Dataset({ patients }) {
         <>
             <div className="section-intro">
                 <div>
-                    <span className="eyebrow">Healthcare Dataset</span>
                     <h1>Data di balik studi kasus.</h1>
                 </div>
                 <p>
