@@ -1,4 +1,10 @@
-import React, { Suspense, lazy, useLayoutEffect, useRef } from "react";
+import React, {
+    Suspense,
+    lazy,
+    useLayoutEffect,
+    useRef,
+    useState,
+} from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -8,6 +14,7 @@ const Globe = lazy(() => import("./Globe"));
 
 export default function ScrollGlobe({ onNavigate }) {
     const section = useRef(null);
+    const [scrollActive, setScrollActive] = useState(false);
     const object = useRef(null);
     const introduction = useRef(null);
     const explanation = useRef(null);
@@ -18,6 +25,8 @@ export default function ScrollGlobe({ onNavigate }) {
         const preference = matchMedia("(prefers-reduced-motion: reduce)");
         const media = gsap.matchMedia();
         let visible = false;
+        let scrolling = false;
+        let resumeTimer;
 
         function measure() {
             const height =
@@ -29,13 +38,31 @@ export default function ScrollGlobe({ onNavigate }) {
         function synchronizeBackground() {
             element.style.setProperty(
                 "--globe-animation-state",
-                visible && !document.hidden && !preference.matches
+                visible && !scrolling && !document.hidden && !preference.matches
                     ? "running"
                     : "paused",
             );
         }
 
+        function startScrolling() {
+            clearTimeout(resumeTimer);
+            scrolling = true;
+            if (visible) setScrollActive(true);
+            synchronizeBackground();
+        }
+
+        function finishScrolling() {
+            clearTimeout(resumeTimer);
+            resumeTimer = setTimeout(() => {
+                scrolling = false;
+                setScrollActive(false);
+                synchronizeBackground();
+            }, 250);
+        }
+
         measure();
+        ScrollTrigger.addEventListener("scrollStart", startScrolling);
+        ScrollTrigger.addEventListener("scrollEnd", finishScrolling);
 
         media.add(
             {
@@ -62,12 +89,33 @@ export default function ScrollGlobe({ onNavigate }) {
                     return;
                 }
 
-                gsap.set(object.current, {
-                    scale: 0.66,
-                    xPercent: mobile ? 0 : 40,
-                    yPercent: mobile ? 25 : 0,
-                    force3D: true,
-                });
+                const stage = element.querySelector(".globe-sticky");
+                const gutter = mobile ? 16 : 24;
+
+                function fittedScale(limit) {
+                    return Math.min(
+                        limit,
+                        (stage.clientWidth - gutter * 2) /
+                            object.current.offsetWidth,
+                        (stage.clientHeight - gutter * 2) /
+                            object.current.offsetHeight,
+                    );
+                }
+
+                function fittedOffset(axis, percent, scaleLimit) {
+                    const size =
+                        axis === "x"
+                            ? object.current.offsetWidth
+                            : object.current.offsetHeight;
+                    const available =
+                        axis === "x" ? stage.clientWidth : stage.clientHeight;
+                    const travel = Math.max(
+                        0,
+                        (available - size * fittedScale(scaleLimit)) / 2 -
+                            gutter,
+                    );
+                    return Math.min(percent, (travel / size) * 100);
+                }
                 gsap.set(introduction.current, { autoAlpha: 1, y: 0 });
                 gsap.set([calculation.current, explanation.current], {
                     autoAlpha: 0,
@@ -81,7 +129,7 @@ export default function ScrollGlobe({ onNavigate }) {
                         start: () => `top top+=${measure()}`,
                         end: () =>
                             `+=${Math.max(1, element.offsetHeight - (innerHeight - measure()))}`,
-                        scrub: 0.7,
+                        scrub: 0.3,
                         invalidateOnRefresh: true,
                         onRefreshInit: measure,
                     },
@@ -93,10 +141,18 @@ export default function ScrollGlobe({ onNavigate }) {
                         { autoAlpha: 0, y: -36, duration: 0.1 },
                         0.12,
                     )
-                    .to(
+                    .fromTo(
                         object.current,
                         {
-                            scale: mobile ? 1.32 : 1.4,
+                            scale: () => fittedScale(0.66),
+                            xPercent: () =>
+                                mobile ? 0 : fittedOffset("x", 40, 0.66),
+                            yPercent: () =>
+                                mobile ? fittedOffset("y", 25, 0.66) : 0,
+                            force3D: true,
+                        },
+                        {
+                            scale: () => fittedScale(mobile ? 1.32 : 1.4),
                             xPercent: 0,
                             yPercent: 0,
                             duration: 0.36,
@@ -107,9 +163,11 @@ export default function ScrollGlobe({ onNavigate }) {
                     .to(
                         object.current,
                         {
-                            scale: mobile ? 0.68 : 0.64,
-                            xPercent: mobile ? 0 : 40,
-                            yPercent: mobile ? 32 : 0,
+                            scale: () => fittedScale(mobile ? 0.68 : 0.64),
+                            xPercent: () =>
+                                mobile ? 0 : fittedOffset("x", 40, 0.64),
+                            yPercent: () =>
+                                mobile ? fittedOffset("y", 32, 0.68) : 0,
                             duration: 0.4,
                             ease: "power1.inOut",
                         },
@@ -136,6 +194,7 @@ export default function ScrollGlobe({ onNavigate }) {
 
         const observer = new IntersectionObserver(([entry]) => {
             visible = entry.isIntersecting;
+            setScrollActive(visible && scrolling);
             object.current.style.willChange =
                 visible && !preference.matches ? "transform" : "auto";
             synchronizeBackground();
@@ -146,6 +205,9 @@ export default function ScrollGlobe({ onNavigate }) {
         document.addEventListener("visibilitychange", synchronizeBackground);
 
         return () => {
+            clearTimeout(resumeTimer);
+            ScrollTrigger.removeEventListener("scrollStart", startScrolling);
+            ScrollTrigger.removeEventListener("scrollEnd", finishScrolling);
             media.revert();
             observer.disconnect();
             preference.removeEventListener("change", synchronizeBackground);
@@ -193,7 +255,7 @@ export default function ScrollGlobe({ onNavigate }) {
                             <div className="globe-loading" aria-hidden="true" />
                         }
                     >
-                        <Globe suspended={false} />
+                        <Globe suspended={scrollActive} />
                     </Suspense>
                 </div>
                 <div ref={calculation} className="globe-copy globe-calculation">

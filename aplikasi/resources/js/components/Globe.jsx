@@ -106,7 +106,7 @@ export default function Globe({ suspended }) {
                     antialias: true,
                     powerPreference: "low-power",
                 });
-                renderer.setPixelRatio(Math.min(devicePixelRatio, 1.4));
+                renderer.setPixelRatio(Math.min(devicePixelRatio, 1.25));
                 renderer.setClearColor(0x000000, 0);
                 renderer.domElement.setAttribute("role", "img");
                 renderer.domElement.setAttribute(
@@ -122,7 +122,7 @@ export default function Globe({ suspended }) {
                 );
                 texture.needsUpdate = true;
                 earth = new Mesh(
-                    new SphereGeometry(1.5, 96, 64),
+                    new SphereGeometry(1.5, 64, 48),
                     new MeshPhongMaterial({
                         map: texture,
                         shininess: 8,
