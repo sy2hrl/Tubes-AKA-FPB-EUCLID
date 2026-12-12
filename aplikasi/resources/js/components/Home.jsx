@@ -57,7 +57,7 @@ export default function Home({ onNavigate, patientCount }) {
                     </button>
                 </div>
             </section>
-            <ScrollGlobe />
+            <ScrollGlobe onNavigate={onNavigate} />
             <section
                 className="home-stories wide-container"
                 aria-labelledby="stories-title"

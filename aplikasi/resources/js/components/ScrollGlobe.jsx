@@ -1,93 +1,137 @@
-import React, { Suspense, lazy, useEffect, useRef } from "react";
+import React, { Suspense, lazy, useLayoutEffect, useRef } from "react";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+gsap.registerPlugin(ScrollTrigger);
 
 const Globe = lazy(() => import("./Globe"));
 
-const clamp = (value) => Math.max(0, Math.min(1, value));
-
-export default function ScrollGlobe() {
+export default function ScrollGlobe({ onNavigate }) {
     const section = useRef(null);
     const object = useRef(null);
+    const introduction = useRef(null);
+    const explanation = useRef(null);
 
-    useEffect(() => {
+    useLayoutEffect(() => {
         const element = section.current;
-        const visual = object.current;
         const preference = matchMedia("(prefers-reduced-motion: reduce)");
-        let start = 0;
-        let distance = 1;
-        let target = 0;
-        let progress = 0;
+        const media = gsap.matchMedia();
         let visible = false;
-        let frame;
-
-        function paint() {
-            progress += (target - progress) * 0.14;
-            const scale = preference.matches
-                ? 1
-                : 0.66 + Math.sin(progress * Math.PI) * 0.76;
-            visual.style.transform = `translateZ(0) scale(${scale})`;
-
-            if (
-                visible &&
-                !document.hidden &&
-                Math.abs(target - progress) > 0.0002
-            ) {
-                frame = requestAnimationFrame(paint);
-            } else {
-                frame = undefined;
-            }
-        }
-
-        function update() {
-            if (!visible) return;
-            target = clamp((window.scrollY - start) / distance);
-            if (!frame) frame = requestAnimationFrame(paint);
-        }
 
         function measure() {
-            const headerHeight =
+            const height =
                 document.querySelector(".site-header")?.offsetHeight ?? 0;
-            element.style.setProperty("--header-height", `${headerHeight}px`);
+            element.style.setProperty("--header-height", `${height}px`);
+            return height;
+        }
+
+        function synchronizeBackground() {
             element.style.setProperty(
                 "--globe-animation-state",
                 visible && !document.hidden && !preference.matches
                     ? "running"
                     : "paused",
             );
-            const viewportHeight = window.innerHeight - headerHeight;
-            start =
-                element.getBoundingClientRect().top +
-                window.scrollY -
-                headerHeight;
-            distance = Math.max(1, element.offsetHeight - viewportHeight);
-            update();
         }
+
+        measure();
+
+        media.add(
+            {
+                mobile: "(max-width: 700px)",
+                desktop: "(min-width: 701px)",
+                reduced: "(prefers-reduced-motion: reduce)",
+            },
+            ({ conditions }) => {
+                const { mobile, reduced } = conditions;
+
+                if (reduced) {
+                    gsap.set(object.current, { clearProps: "transform" });
+                    gsap.set([introduction.current, explanation.current], {
+                        autoAlpha: 1,
+                        clearProps: "transform",
+                    });
+                    return;
+                }
+
+                gsap.set(object.current, {
+                    scale: 0.66,
+                    xPercent: mobile ? 0 : 40,
+                    yPercent: mobile ? 25 : 0,
+                    force3D: true,
+                });
+                gsap.set(introduction.current, { autoAlpha: 1, y: 0 });
+                gsap.set(explanation.current, { autoAlpha: 0, y: 36 });
+
+                const timeline = gsap.timeline({
+                    defaults: { ease: "none" },
+                    scrollTrigger: {
+                        trigger: element,
+                        start: () => `top top+=${measure()}`,
+                        end: () =>
+                            `+=${Math.max(1, element.offsetHeight - (innerHeight - measure()))}`,
+                        scrub: 0.7,
+                        invalidateOnRefresh: true,
+                        onRefreshInit: measure,
+                    },
+                });
+
+                timeline
+                    .to(
+                        introduction.current,
+                        { autoAlpha: 0, y: -48, duration: 0.18 },
+                        0.04,
+                    )
+                    .to(
+                        object.current,
+                        {
+                            scale: mobile ? 1.32 : 1.4,
+                            xPercent: 0,
+                            yPercent: 0,
+                            duration: 0.36,
+                            ease: "power1.inOut",
+                        },
+                        0,
+                    )
+                    .to(
+                        object.current,
+                        {
+                            scale: mobile ? 0.68 : 0.64,
+                            xPercent: mobile ? 0 : 40,
+                            yPercent: mobile ? 32 : 0,
+                            duration: 0.4,
+                            ease: "power1.inOut",
+                        },
+                        0.6,
+                    )
+                    .to(
+                        explanation.current,
+                        { autoAlpha: 1, y: 0, duration: 0.24 },
+                        0.7,
+                    );
+            },
+            element,
+        );
 
         const observer = new IntersectionObserver(([entry]) => {
             visible = entry.isIntersecting;
-            visual.style.willChange =
+            object.current.style.willChange =
                 visible && !preference.matches ? "transform" : "auto";
-            if (visible) measure();
-            else {
-                cancelAnimationFrame(frame);
-                frame = undefined;
-                element.style.setProperty("--globe-animation-state", "paused");
-            }
+            synchronizeBackground();
         });
 
         observer.observe(element);
-        window.addEventListener("scroll", update, { passive: true });
-        window.addEventListener("resize", measure, { passive: true });
-        preference.addEventListener("change", measure);
-        document.addEventListener("visibilitychange", measure);
-        measure();
+        preference.addEventListener("change", synchronizeBackground);
+        document.addEventListener("visibilitychange", synchronizeBackground);
 
         return () => {
+            media.revert();
             observer.disconnect();
-            cancelAnimationFrame(frame);
-            window.removeEventListener("scroll", update);
-            window.removeEventListener("resize", measure);
-            preference.removeEventListener("change", measure);
-            document.removeEventListener("visibilitychange", measure);
+            preference.removeEventListener("change", synchronizeBackground);
+            document.removeEventListener(
+                "visibilitychange",
+                synchronizeBackground,
+            );
         };
     }, []);
 
@@ -95,7 +139,7 @@ export default function ScrollGlobe() {
         <section
             ref={section}
             className="globe-scroll-section"
-            aria-label="Globe layanan kesehatan"
+            aria-labelledby="globe-story-title"
         >
             <div className="globe-sticky">
                 <div
@@ -107,6 +151,21 @@ export default function ScrollGlobe() {
                 />
                 <div className="orbit-plane orbit-one" aria-hidden="true" />
                 <div className="orbit-plane orbit-two" aria-hidden="true" />
+                <div
+                    ref={introduction}
+                    className="globe-copy globe-introduction"
+                >
+                    <p className="globe-eyebrow">JADWAL KONTROL PASIEN</p>
+                    <h2 id="globe-story-title">
+                        Dua pasien.
+                        <br />
+                        <span>Dua interval kontrol.</span>
+                    </h2>
+                    <p className="globe-description">
+                        Interval yang berbeda dapat bertemu pada tanggal yang
+                        sama.
+                    </p>
+                </div>
                 <div ref={object} className="globe-scroll-object">
                     <Suspense
                         fallback={
@@ -115,6 +174,25 @@ export default function ScrollGlobe() {
                     >
                         <Globe suspended={false} />
                     </Suspense>
+                </div>
+                <div ref={explanation} className="globe-copy globe-explanation">
+                    <p className="globe-eyebrow">PERTEMUAN DUA SIKLUS</p>
+                    <h3>
+                        6 hari dan 8 hari.
+                        <br />
+                        <span>Bertemu setiap 24 hari.</span>
+                    </h3>
+                    <p className="globe-description">
+                        Euclid menghasilkan FPB 2. Dari sana, KPK 24 menentukan
+                        periode kontrol bersama berikutnya.
+                    </p>
+                    <button
+                        type="button"
+                        className="globe-story-action"
+                        onClick={() => onNavigate("schedule")}
+                    >
+                        Coba perhitungannya <span aria-hidden="true">→</span>
+                    </button>
                 </div>
             </div>
         </section>
