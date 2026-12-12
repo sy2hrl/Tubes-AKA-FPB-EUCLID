@@ -1,0 +1,175 @@
+{
+  "rows": [
+    {
+      "size": 1,
+      "iterative_ms": 0.00013391519999999998,
+      "recursive_ms": 0.00020827840000000003,
+      "iterative_samples_ms": [
+        0.0001364954,
+        0.000139853,
+        0.00012950680000000002,
+        0.00013391519999999998,
+        0.0001276138,
+        0.0001309662,
+        0.000141869
+      ],
+      "recursive_samples_ms": [
+        0.000191768,
+        0.00021004499999999999,
+        0.0002198442,
+        0.000196571,
+        0.00019087559999999998,
+        0.00020827840000000003,
+        0.0002530776
+      ],
+      "batch": 5000,
+      "equal_results": true,
+      "checksum": 2
+    },
+    {
+      "size": 10,
+      "iterative_ms": 0.0011846600000000001,
+      "recursive_ms": 0.0018720920000000001,
+      "iterative_samples_ms": [
+        0.00135588,
+        0.001169462,
+        0.001169614,
+        0.001176882,
+        0.0011846600000000001,
+        0.00123387,
+        0.001210194
+      ],
+      "recursive_samples_ms": [
+        0.0019602779999999998,
+        0.0018206519999999999,
+        0.001961522,
+        0.001791258,
+        0.002236778,
+        0.0018720920000000001,
+        0.001824446
+      ],
+      "batch": 500,
+      "equal_results": true,
+      "checksum": 24
+    },
+    {
+      "size": 100,
+      "iterative_ms": 0.0121762,
+      "recursive_ms": 0.01784492,
+      "iterative_samples_ms": [
+        0.013270740000000001,
+        0.014127019999999999,
+        0.0121866,
+        0.01166856,
+        0.0121762,
+        0.01145526,
+        0.01136052
+      ],
+      "recursive_samples_ms": [
+        0.017749980000000002,
+        0.03253122,
+        0.01870844,
+        0.01784492,
+        0.01780404,
+        0.0174452,
+        0.01870738
+      ],
+      "batch": 50,
+      "equal_results": true,
+      "checksum": 276
+    },
+    {
+      "size": 1000,
+      "iterative_ms": 0.11537040000000001,
+      "recursive_ms": 0.17485599999999998,
+      "iterative_samples_ms": [
+        0.1407298,
+        0.1357998,
+        0.124506,
+        0.11454059999999999,
+        0.11464160000000001,
+        0.11537040000000001,
+        0.1151612
+      ],
+      "recursive_samples_ms": [
+        0.1836774,
+        0.1822836,
+        0.1741404,
+        0.1733612,
+        0.17397279999999998,
+        0.17485599999999998,
+        0.175843
+      ],
+      "batch": 5,
+      "equal_results": true,
+      "checksum": 2760
+    },
+    {
+      "size": 5000,
+      "iterative_ms": 0.593336,
+      "recursive_ms": 1.032648,
+      "iterative_samples_ms": [
+        0.610543,
+        0.593336,
+        0.57919,
+        0.611548,
+        0.585789,
+        0.593938,
+        0.578738
+      ],
+      "recursive_samples_ms": [
+        0.886703,
+        1.032648,
+        1.494153,
+        1.285462,
+        0.926166,
+        1.231241,
+        0.89192
+      ],
+      "batch": 1,
+      "equal_results": true,
+      "checksum": 13800
+    },
+    {
+      "size": 10000,
+      "iterative_ms": 1.317997,
+      "recursive_ms": 2.062048,
+      "iterative_samples_ms": [
+        1.500471,
+        1.66391,
+        1.419497,
+        1.17957,
+        1.1668,
+        1.24555,
+        1.317997
+      ],
+      "recursive_samples_ms": [
+        2.743063,
+        3.210962,
+        2.062048,
+        1.780615,
+        1.841357,
+        2.19604,
+        1.886931
+      ],
+      "batch": 1,
+      "equal_results": true,
+      "checksum": 27600
+    }
+  ],
+  "meta": {
+    "measured_at": "2026-12-12T20:57:33+00:00",
+    "php_version": "8.5.7",
+    "os": "Darwin",
+    "architecture": "x86_64",
+    "timer": "hrtime(true)",
+    "unit": "ms per N pasangan",
+    "repetitions": 7,
+    "statistic": "median",
+    "dataset_records": 100,
+    "input_definition": "N pasangan interval; data diulang deterministik setelah 100 pasangan.",
+    "operand_range": "6–30 hari",
+    "measured_scope": "FPB, loop batch, pembacaan pasangan, dan checksum; tanpa CSV, HTTP, KPK, atau render.",
+    "complexity": "O(N log M); M ≤ 30 pada dataset simulasi ini."
+  }
+}

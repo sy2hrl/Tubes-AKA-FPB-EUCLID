@@ -1,58 +1,96 @@
-<div align="center">
+# FPB Euclid: jadwal kontrol bersama pasien
 
-# 🧮 FPB / GCD (Algoritma Euclid)
-### Perbandingan Iteratif vs Rekursif
-**Studi Kasus: Jadwal Kontrol Bersama Pasien**
+Tugas Besar Analisis Kompleksitas Algoritma, semester ganjil 2026/2027.
 
-![Python](https://img.shields.io/badge/Python-3.x-blue?logo=python&logoColor=white)
-![Mata Kuliah](https://img.shields.io/badge/Mata%20Kuliah-AKA-orange)
-![Kompleksitas](https://img.shields.io/badge/Kompleksitas-O(log%20min(a%2Cb))-green)
+Aplikasi Laravel dan React untuk menentukan jadwal kontrol bersama dua pasien melalui FPB/KPK, serta membandingkan waktu Euclid iteratif dan rekursif. Kode Python kelompok pada `fpb.py` tetap tersedia.
 
-*Tugas Besar Analisis Kompleksitas Algoritma*
+## Anggota kelompok
 
-</div>
-
----
-
-## 📌 Deskripsi
-Pasien memiliki siklus kunjungan (kontrol) yang berbeda-beda. Proyek ini
-memakai **FPB** dan **KPK** dari siklus kunjungan untuk menentukan jadwal
-kontrol bersama berikutnya, lalu membandingkan efisiensi algoritma Euclid
-versi **iteratif** dan **rekursif**.
-
-**Contoh:** pasien A kontrol tiap 6 hari, pasien B tiap 8 hari
-→ FPB = 2, KPK = 24 → kontrol bersama tiap **24 hari**.
-
-## 👥 Anggota Kelompok
 | NIM | Nama |
-|---|---|
+| --- | --- |
 | 108072500063 | Sattvika Sanika Vyshalani |
 | 108072500152 | Sa'ad Syahrul Adhim Iswanto |
 | 108072530015 | Drajat Akbar Dzakwan |
 
-## 📊 Dataset
-[Healthcare Dataset (Kaggle)](https://www.kaggle.com/datasets/prasad22/healthcare-dataset)
+## Menjalankan aplikasi
 
-## ⚙️ Algoritma
-Algoritma Euclid: **FPB(a, b) = FPB(b, a mod b)**, berhenti saat **b = 0**.
+Gunakan PHP 8.4 atau lebih baru, Composer, serta Node.js yang memenuhi persyaratan Vite 8 (Node 20.19 atau Node 22.12 ke atas pada jalur yang didukung).
 
-| | Iteratif | Rekursif |
-|---|---|---|
-| Cara kerja | Perulangan `while` | Fungsi memanggil dirinya sendiri |
-| Kompleksitas waktu | O(log(min(a, b))) | O(log(min(a, b))) |
-| Memori | O(1) | O(log(min(a, b))) |
-
-## 📁 Struktur Repo
-| File | Fungsi |
-|---|---|
-| `fpb.py` | Algoritma FPB iteratif, rekursif, dan KPK |
-| `benchmark.py` | Pengukuran running time |
-| `app.py` | Aplikasi |
-
-## ▶️ Cara Menjalankan
-```
-python fpb.py
+```sh
+cd aplikasi
+composer install
+cp .env.example .env
+php artisan key:generate
+npm ci
+npm run build
+php artisan serve --host=127.0.0.1 --port=8000
 ```
 
----
-<div align="center">Telkom University · Analisis Kompleksitas Algoritma</div>
+Buka http://127.0.0.1:8000. Aplikasi membaca CSV lokal, sehingga tidak memerlukan MySQL maupun migrasi database. Jika `.env` sudah ada, pertahankan file tersebut dan lewati perintah penyalinannya.
+
+Untuk mengubah tampilan, jalankan `npm run dev` pada terminal kedua. Perintah ini membangun ulang aset saat berkas berubah; refresh browser setelah perubahan.
+
+## Fitur wajib
+
+| Syarat | Letak dan perilaku |
+| --- | --- |
+| Antarmuka utama | Beranda dengan akses jadwal, pengujian, dan dataset |
+| Pilihan iteratif atau rekursif | Halaman Jadwal kontrol, pilihan Algoritma FPB |
+| Input ukuran | Halaman Perbandingan waktu, 2–12 ukuran N antara 1–10.000 |
+| Tabel perbandingan waktu | Median durasi kedua metode, kesesuaian hasil, dan rasio waktu |
+| Grafik waktu | Grafik SVG dengan pilihan sumbu N linear atau logaritmik |
+
+Fitur pendukung: tanggal kontrol bersama, tiga kunjungan mendatang, langkah Euclid, pencarian dan halaman dataset, ekspor CSV/JSON/SVG, serta antarmuka responsif. Beranda memiliki smart navbar, smooth scrolling native, globe di tengah halaman dengan zoom mengikuti scroll, jalur antartitik, dan latar orbit. Globe hanya ilustrasi visual; titik-titiknya tidak mewakili lokasi pasien dataset. Rotasi berhenti ketika beranda tidak aktif, globe keluar layar, tab browser tersembunyi, atau sistem mengaktifkan pengurangan gerakan.
+
+## Contoh penggunaan
+
+Pilih pasien P001 dan P002. Gunakan interval 6 dan 8 hari, serta tanggal acuan 13 Desember 2026. Kedua metode menghasilkan FPB 2 dan KPK 24. Kontrol bersama berikutnya jatuh pada 6 Januari 2027.
+
+Tanggal acuan adalah awal siklus bersama yang ditentukan pengguna, bukan tanggal masuk atau keluar rumah sakit. Interval kontrol adalah asumsi simulasi, bukan kolom asli dataset ataupun rekomendasi medis.
+
+## Dataset dan pengukuran
+
+Sampel berisi 100 baris pertama dari salinan [Healthcare Dataset](https://www.kaggle.com/datasets/prasad22/healthcare-dataset) yang dirujuk proyek. Nama pasien dan kapitalisasinya mengikuti CSV sumber. Rincian sumber, commit salinan, dan pemetaan interval ada di [data/README.md](data/README.md).
+
+N berarti jumlah pasangan interval. Pasangan berasal dari interval pasien berurutan, lalu diulang deterministik setelah 100 pasangan. N besar tidak berarti jumlah pasien unik yang lebih banyak. Benchmark memakai operand yang sama untuk kedua metode dan mengukur FPB di PHP, bukan waktu HTTP atau tampilan.
+
+Hasil berasal dari `hrtime(true)`, warm-up, urutan eksekusi bergantian, dan median beberapa pengulangan. Waktu kecil dinormalisasi dari batch. CSV, parsing dataset, KPK, dan render tidak masuk rentang waktu yang diukur; loop pengukuran dan checksum tetap ikut terukur.
+
+## Struktur
+
+```text
+fpb.py
+aplikasi/
+  app/Services/
+  app/Http/Controllers/
+  resources/js/components/
+  resources/css/
+  routes/
+  tests/
+  scripts/ukur-waktu.php
+data/
+  healthcare_sample.csv
+  sumber.json
+laporan/
+  Bagian-C-Studi-Kasus.md
+  Sumber-Aset.md
+  hasil-pengujian/
+```
+
+## Pengujian
+
+```sh
+cd aplikasi
+composer test
+npm run build
+composer validate --strict
+php scripts/ukur-waktu.php
+```
+
+Pengujian algoritma menggunakan pembanding pencarian pembagi independen, kasus nol dan Fibonacci, validasi API, kalender tahun kabisat, serta pengukuran hingga 10.000 pasangan. Skrip CLI menyimpan hasil pengukuran baru ke `aplikasi/storage/app/benchmark/` tanpa menimpa contoh hasil pada laporan.
+
+## Laporan dan sumber visual
+
+[Bagian C: deskripsi studi kasus dan kesimpulan](laporan/Bagian-C-Studi-Kasus.md) dilengkapi tabel, grafik, metode pengukuran, dan data mentah. Berkas ini merupakan kontribusi bagian C untuk digabungkan ke laporan kelompok.
+
+Foto dan peta disimpan lokal. Kredit serta lisensinya dicatat di [Sumber Aset](laporan/Sumber-Aset.md).
