@@ -1,0 +1,451 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Perbandingan Algoritma Euclid Iteratif dan Rekursif pada Penjadwalan Kontrol Bersama Pasien</title><style>body{font-family:Georgia,"Times New Roman",serif;color:#111111;font-size:11pt;line-height:1.55;margin:0}h1,h2{font-family:Arial,sans-serif;color:#000000;line-height:1.2;page-break-after:avoid}h1{font-size:23pt;margin:0 0 16pt}h2{font-size:15pt;margin:23pt 0 10pt}p{margin:0 0 10pt}table{border-collapse:collapse;width:100%;font-family:Arial,sans-serif;font-size:9pt;line-height:1.45;margin:12pt 0 16pt}thead{display:table-header-group;background:#f0f0f0}th,td{border:1px solid #cfcfcf;padding:7pt;text-align:left}tr{page-break-inside:avoid}th{font-weight:600}a{color:#000000;text-decoration:none;overflow-wrap:anywhere}code{font-size:9pt;overflow-wrap:anywhere}svg{display:block;width:100%;height:auto;margin:18pt 0;page-break-inside:avoid}ol,ul{padding-left:20pt}li{margin:4pt 0}@page{size:A4;margin:19mm 18mm 20mm}table{page-break-inside:avoid}h2.lampiran{page-break-before:always}h2.lampiran~p:has(>img)~p:has(>img){page-break-before:always}h3{font-family:Arial,sans-serif;color:#000;font-size:12pt;margin:16pt 0 8pt;page-break-after:avoid}img{display:block;max-width:100%;max-height:215mm;width:auto;height:auto;margin:10pt auto 4pt;border:1px solid #cfcfcf;page-break-inside:avoid}p:has(>img){margin:0}em{font-size:9pt;color:#444;display:block;text-align:center;margin:0 0 14pt}pre{background:#f4f4f4;border:1px solid #cfcfcf;padding:8pt 10pt;font-size:9pt;line-height:1.45;overflow-wrap:anywhere;white-space:pre-wrap;page-break-inside:avoid}pre code{font-size:9pt}li em{display:inline;font-size:inherit;color:inherit;text-align:left;margin:0}</style></head><body><h1>Perbandingan Algoritma Euclid Iteratif dan Rekursif pada Penjadwalan Kontrol Bersama Pasien</h1>
+<p>Tugas Besar Analisis Kompleksitas Algoritma — Semester Ganjil 2026/2027, Telkom University</p>
+<p>Repositori: https://github.com/sy2hrl/Tubes-AKA-FPB-EUCLID</p>
+<h2>1. Judul</h2>
+<p><strong>Perbandingan Algoritma Euclid Iteratif dan Rekursif pada Penjadwalan Kontrol Bersama Pasien.</strong></p>
+<p>Ringkasan singkat: kami membandingkan dua cara menghitung Faktor Persekutuan Terbesar (FPB) dengan algoritma Euclid, yaitu iteratif dan rekursif, lewat studi kasus jadwal kontrol dua pasien yang interval kunjungannya berbeda. FPB dipakai untuk menghitung Kelipatan Persekutuan Terkecil (KPK), yaitu selang hari saat kedua pasien kembali jatuh pada tanggal yang sama. Dari sisi teori, keduanya sama-sama O(log(min(a, b))). Dari sisi pengukuran di Python dan PHP, versi iteratif konsisten lebih cepat sekitar 1,4 sampai 1,7 kali, dan juga lebih hemat memori.</p>
+<h2>2. Anggota Kelompok</h2>
+<table>
+<thead>
+<tr>
+<th>NIM</th>
+<th>Nama</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>108072500063</td>
+<td>Sattvika Sanika Vyshalani</td>
+</tr>
+<tr>
+<td>108072500152</td>
+<td>Sa'ad Syahrul Adhim Iswanto</td>
+</tr>
+<tr>
+<td>108072530015</td>
+<td>Drajat Akbar Dzakwan</td>
+</tr>
+</tbody>
+</table>
+<h2>3. Deskripsi Studi Kasus</h2>
+<h3>3.1 Masalah</h3>
+<p>Bayangkan dua pasien yang punya jadwal kontrol rutin dengan interval berbeda. Pasien pertama kontrol tiap 6 hari, pasien kedua tiap 8 hari, dan keduanya mulai dari tanggal yang sama. Petugas perlu tahu kapan jadwal mereka bertemu lagi di hari yang sama. Kalau dihitung manual, pasien pertama datang di hari ke-6, 12, 18, 24, sedangkan pasien kedua di hari ke-8, 16, 24. Jadi mereka pertama kali bertemu di hari ke-24.</p>
+<p>Cara manual itu gampang untuk dua angka kecil, tapi tidak enak kalau angkanya besar atau datanya banyak. Karena itu kami memodelkannya dengan KPK:</p>
+<p><strong>KPK(a, b) = (a / FPB(a, b)) × b</strong>, untuk a dan b bilangan bulat positif.</p>
+<p>Hasil FPB bukan jarak ke kontrol bersama. FPB hanya dipakai sebagai pembagi di rumus KPK, sedangkan KPK-lah yang menjadi periode pertemuan kedua siklus. Model ini hanya berlaku untuk dua pasien yang mulai dari tanggal acuan yang sama. Kalau awal siklusnya beda, persoalannya berubah menjadi masalah kongruensi, dan itu di luar cakupan aplikasi kami.</p>
+<p>Studi kasus ini dipilih karena masukannya berupa angka yang jelas, hasilnya gampang dicek manual, dan ada dua versi Euclid yang menyelesaikan soal yang persis sama, jadi perbandingannya adil. Aplikasi ini murni simulasi akademik. Kondisi medis pasien tidak dipakai untuk menentukan interval kontrol sungguhan.</p>
+<h3>3.2 Data dan asumsi</h3>
+<p>Sumber datanya Healthcare Dataset buatan Prasad Patil di Kaggle. Sampel di aplikasi kami ambil dari 100 baris pertama salinan CSV di repositori Marvan-IT/Healthcare-Data-Analysis, commit <code>020b4a0f975ad08427ef36e0f9501e7eb72aaf74</code>, diakses pada 13 Desember 2026. Dataset ini sintetis, dan foto di aplikasi hanya ilustrasi, bukan foto orang yang ada di CSV.</p>
+<p>Nama, usia, jenis kelamin, dan kondisi kami pertahankan apa adanya dari sampel, termasuk kapitalisasi nama yang acak (memang begitu dari sumbernya). Yang kami tambahkan hanya ID P001 sampai P100 dan interval kontrol. Dataset aslinya tidak punya kolom interval kontrol, jadi interval di aplikasi adalah asumsi simulasi dan bukan jadwal medis dari Kaggle.</p>
+<p>Interval dibagikan menurut urutan baris dengan daftar berulang <strong>[6, 8, 10, 12, 14, 15, 18, 21, 24, 28, 30]</strong> hari. Pasien ke-i memakai nilai di indeks <code>(i - 1) mod 11</code>. Di formulir, interval bisa diubah ke 1 sampai 365 hari.</p>
+<table>
+<thead>
+<tr>
+<th>ID aplikasi</th>
+<th>Nama sesuai sumber</th>
+<th style="text-align: right;">Usia</th>
+<th>Kondisi sumber</th>
+<th style="text-align: right;">Interval simulasi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P001</td>
+<td>Bobby JacksOn</td>
+<td style="text-align: right;">30</td>
+<td>Cancer</td>
+<td style="text-align: right;">6 hari</td>
+</tr>
+<tr>
+<td>P002</td>
+<td>LesLie TErRy</td>
+<td style="text-align: right;">62</td>
+<td>Obesity</td>
+<td style="text-align: right;">8 hari</td>
+</tr>
+<tr>
+<td>P003</td>
+<td>DaNnY sMitH</td>
+<td style="text-align: right;">76</td>
+<td>Obesity</td>
+<td style="text-align: right;">10 hari</td>
+</tr>
+</tbody>
+</table>
+<p>Ada dua cara dataset dipakai dalam proyek ini, dan penting dibedakan:</p>
+<ul>
+<li><strong>Aplikasi (bagian C)</strong> memakai interval simulasi di atas. Untuk pengujian N pasangan, pasangan pertama memakai interval P001 dan P002, berikutnya P002 dan P003, sampai P100 dan P001, lalu diulang. Jadi 10.000 pasangan adalah beban uji yang diulang, bukan 10.000 pasien berbeda.</li>
+<li><strong>Benchmark Python (bagian B)</strong> memakai dataset lengkap (55.500 baris) dan menjadikan lama rawat (selisih tanggal keluar dan masuk) sebagai siklus. Nilainya berkisar 1 sampai 30 hari dengan rata-rata 15,51 hari.</li>
+</ul>
+<h3>3.3 Aplikasi</h3>
+<p>Aplikasi dibuat dengan Laravel 13 (validasi, baca CSV, hitung jadwal, benchmark), React untuk antarmuka, dan Vite untuk membangun aset. Semua perhitungan yang dibandingkan berjalan di PHP pada sisi server. Datanya dibaca dari CSV lokal, jadi tidak perlu database ataupun koneksi ke Kaggle.</p>
+<table>
+<thead>
+<tr>
+<th>Fitur wajib</th>
+<th>Implementasi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Antarmuka utama</td>
+<td>Beranda dengan akses ke jadwal kontrol, perbandingan waktu, dan dataset pasien</td>
+</tr>
+<tr>
+<td>Pilihan iteratif/rekursif</td>
+<td>Pilihan metode pada perhitungan FPB untuk jadwal bersama</td>
+</tr>
+<tr>
+<td>Input ukuran</td>
+<td>Daftar 2 sampai 12 ukuran N; tiap ukuran 1 sampai 10.000 pasangan dan tidak boleh kembar</td>
+</tr>
+<tr>
+<td>Tabel perbandingan waktu</td>
+<td>Median waktu iteratif dan rekursif dalam milidetik, rasio, dan pemeriksaan kesesuaian checksum</td>
+</tr>
+<tr>
+<td>Grafik waktu</td>
+<td>Dua seri waktu dengan label, sumbu linear atau logaritmik, dan unduhan SVG</td>
+</tr>
+</tbody>
+</table>
+<p>Halaman jadwal menampilkan FPB, KPK, tanggal pertemuan berikutnya, tiga kunjungan mendatang, dan urutan operasi modulo. Hasilnya langsung berubah begitu interval, pasien, tanggal, atau metode diganti, tanpa menekan tombol hitung. Halaman perbandingan menjalankan pengukuran otomatis saat pertama dibuka. Hasil benchmark bisa diekspor sebagai CSV, JSON, dan SVG. Tangkapan layarnya ada di Lampiran.</p>
+<h3>3.4 Contoh penyelesaian</h3>
+<p>Ambil P001 dan P002 dengan interval 6 dan 8 hari, tanggal acuan 13 Desember 2026. Euclid berjalan seperti ini:</p>
+<ol>
+<li>6 mod 8 = 6.</li>
+<li>8 mod 6 = 2.</li>
+<li>6 mod 2 = 0.</li>
+<li>Berhenti di FPB(2, 0), hasilnya 2.</li>
+</ol>
+<p>KPK = (6 / 2) × 8 = <strong>24 hari</strong>. Iteratif dan rekursif memberi hasil yang sama. Tiga kontrol bersama setelah tanggal acuan jatuh pada <strong>6 Januari 2027</strong>, <strong>30 Januari 2027</strong>, dan <strong>23 Februari 2027</strong>.</p>
+<h2>4. Deskripsi Algoritma</h2>
+<h3>4.1 Ide dasar</h3>
+<p>FPB dua bilangan bulat adalah bilangan terbesar yang membagi habis keduanya. Algoritma Euclid memanfaatkan dua sifat:</p>
+<ul>
+<li><code>FPB(a, 0) = a</code>.</li>
+<li><code>FPB(a, b) = FPB(b, a mod b)</code> untuk <code>b &gt; 0</code>.</li>
+</ul>
+<p>Sifat kedua benar karena setiap pembagi persekutuan a dan b juga membagi <code>a - q·b = a mod b</code>, dan sebaliknya setiap pembagi persekutuan b dan <code>a mod b</code> juga membagi <code>a = q·b + (a mod b)</code>. Jadi kedua pasangan punya himpunan pembagi persekutuan yang sama, termasuk yang terbesar. Pasangan angkanya terus mengecil sampai salah satunya 0, dan saat itu jawabannya adalah angka yang tersisa.</p>
+<h3>4.2 Dua implementasi</h3>
+<p>Kode kelompok ada di <code>fpb.py</code>. Nama fungsi iteratif di kode terlanjur ditulis <code>fpb_interatif</code> (ada huruf "n" ekstra dibanding "iteratif"). Supaya tidak merusak impor di <code>benchmark.py</code>, nama itu tidak kami ubah, dan di laporan ini kami menyebutnya iteratif.</p>
+<pre><code class="language-python">def fpb_interatif(a, b):
+    while b != 0:
+        a, b = b, a % b
+    return a
+
+def fpb_rekursif(a, b):
+    if b == 0:
+        return a
+    return fpb_rekursif(b, a % b)
+
+def kpk(a, b, fpb=fpb_interatif):
+    return a // fpb(a, b) * b
+</code></pre>
+<p>Pada versi iteratif, satu perulangan <code>while</code> menukar pasangan angka sampai <code>b</code> menjadi 0. Pada versi rekursif, fungsi memanggil dirinya sendiri dengan pasangan <code>(b, a mod b)</code>, dan kasus dasarnya adalah <code>b == 0</code>. Untuk KPK, pembagian dilakukan lebih dulu (<code>a // fpb * b</code>) supaya angka antara tidak membesar tanpa perlu.</p>
+<p>Contoh jejak FPB(48, 36): 48 mod 36 = 12, lalu 36 mod 12 = 0, sehingga hasilnya 12. Contoh studi kasus FPB(6, 8) ada di bagian 3.4. Kami juga membandingkan hasil kedua fungsi dengan <code>math.gcd</code> pada semua pasangan yang dipakai pengukuran, dan tidak ada yang berbeda.</p>
+<h3>4.3 Analisis kompleksitas</h3>
+<p><strong>Waktu.</strong> Untuk <code>a ≥ b</code>, nilai <code>a mod b</code> selalu lebih kecil dari <code>a/2</code>: kalau <code>b ≤ a/2</code>, sisa baginya lebih kecil dari <code>b</code>, dan kalau <code>b &gt; a/2</code>, sisanya <code>a - b &lt; a/2</code>. Akibatnya, setiap dua langkah, operand terbesar paling tidak menyusut setengahnya. Jumlah langkah karena itu tidak lebih dari sekitar <code>2·log2(min(a, b))</code>, jadi waktunya <strong>O(log(min(a, b)))</strong>. Kasus terbaiknya O(1), yaitu saat <code>b</code> sudah membagi habis <code>a</code>. Kasus terburuknya adalah dua bilangan Fibonacci berurutan (teorema Lamé). Untuk bilangan yang masih muat di 64 bit, itu sekitar 90 langkah (kami cek: FPB(F92, F91) membutuhkan 90 langkah).</p>
+<p><strong>Memori.</strong> Versi iteratif hanya memakai dua variabel, jadi <strong>O(1)</strong>. Versi rekursif membuat satu bingkai (frame) di stack untuk setiap langkah, dan Python maupun PHP tidak mengoptimalkan rekursi ekor, sehingga kedalaman rekursinya sama dengan jumlah langkah: <strong>O(log(min(a, b)))</strong>.</p>
+<p><strong>Untuk N pasangan.</strong> Kalau ada N pasangan dengan operand paling besar M, totalnya <strong>O(N log M)</strong>.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Iteratif</th>
+<th>Rekursif</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cara kerja</td>
+<td>Perulangan <code>while</code></td>
+<td>Fungsi memanggil dirinya sendiri</td>
+</tr>
+<tr>
+<td>Waktu, satu pasangan</td>
+<td>O(log(min(a, b)))</td>
+<td>O(log(min(a, b)))</td>
+</tr>
+<tr>
+<td>Memori tambahan</td>
+<td>O(1)</td>
+<td>O(log(min(a, b)))</td>
+</tr>
+<tr>
+<td>Waktu, N pasangan</td>
+<td>O(N log M)</td>
+<td>O(N log M)</td>
+</tr>
+</tbody>
+</table>
+<p>Dengan kata lain, secara teori keduanya tidak berbeda di kelas waktu, dan perbedaannya baru terlihat di memori dan konstanta. Itulah yang kami uji lewat pengukuran.</p>
+<h2>5. Grafik Hasil Pengukuran</h2>
+<p>Ada dua pengukuran yang dikerjakan terpisah: benchmark Python (bagian B) dan benchmark pada aplikasi PHP (bagian C). Keduanya ditampilkan di bawah, dan perbandingannya dibahas di bagian 6.</p>
+<h3>5.1 Benchmark Python</h3>
+<p>Skrip <code>benchmark.py</code> mengambil pasangan lama rawat dari dataset lengkap (55.500 baris), lalu mengukur <code>fpb_interatif</code> dan <code>fpb_rekursif</code> untuk sembilan ukuran N antara 10 dan 10.000 pasangan. Pengukurannya satu kali per ukuran memakai <code>time.time()</code>.</p>
+<p><img alt="Grafik 1. Perbandingan running time FPB Euclid iteratif dan rekursif (benchmark Python)" src="../grafik_perbandingan.png" /></p>
+<p><em>Grafik 1. Hasil benchmark Python dari grafik kelompok. Pada N = 10.000, iteratif sekitar 0,0018 detik dan rekursif sekitar 0,0025 detik (dibaca dari label grafik).</em></p>
+<p>Skrip yang sama kami jalankan ulang setelah memperbaiki pembacaan tanggal (lihat bagian 6.5). Hasilnya di mesin kami:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">N pasangan</th>
+<th style="text-align: right;">Iteratif (detik)</th>
+<th style="text-align: right;">Rekursif (detik)</th>
+<th style="text-align: right;">Rekursif / iteratif</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">0,000005</td>
+<td style="text-align: right;">0,000005</td>
+<td style="text-align: right;">1,00</td>
+</tr>
+<tr>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">0,000012</td>
+<td style="text-align: right;">0,000022</td>
+<td style="text-align: right;">1,83</td>
+</tr>
+<tr>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">0,000024</td>
+<td style="text-align: right;">0,000043</td>
+<td style="text-align: right;">1,79</td>
+</tr>
+<tr>
+<td style="text-align: right;">500</td>
+<td style="text-align: right;">0,000124</td>
+<td style="text-align: right;">0,000202</td>
+<td style="text-align: right;">1,63</td>
+</tr>
+<tr>
+<td style="text-align: right;">1.000</td>
+<td style="text-align: right;">0,000231</td>
+<td style="text-align: right;">0,000404</td>
+<td style="text-align: right;">1,75</td>
+</tr>
+<tr>
+<td style="text-align: right;">2.000</td>
+<td style="text-align: right;">0,000471</td>
+<td style="text-align: right;">0,000791</td>
+<td style="text-align: right;">1,68</td>
+</tr>
+<tr>
+<td style="text-align: right;">5.000</td>
+<td style="text-align: right;">0,001180</td>
+<td style="text-align: right;">0,001979</td>
+<td style="text-align: right;">1,68</td>
+</tr>
+<tr>
+<td style="text-align: right;">7.500</td>
+<td style="text-align: right;">0,001743</td>
+<td style="text-align: right;">0,002974</td>
+<td style="text-align: right;">1,71</td>
+</tr>
+<tr>
+<td style="text-align: right;">10.000</td>
+<td style="text-align: right;">0,002338</td>
+<td style="text-align: right;">0,003971</td>
+<td style="text-align: right;">1,70</td>
+</tr>
+</tbody>
+</table>
+<p>Keluaran lengkapnya tersimpan di <a href="hasil-pengujian/benchmark-python-ulang.txt">benchmark-python-ulang.txt</a>. Untuk N = 10 sampai 50, angkanya hanya beberapa mikrodetik dan dibulatkan sampai enam desimal, sehingga rasionya kurang bisa dipercaya.</p>
+<h3>5.2 Benchmark aplikasi (PHP)</h3>
+<p>Aplikasi memakai <code>hrtime(true)</code>, satu kali pemanasan, tujuh pengulangan dengan urutan metode dibalik tiap pengulangan, lalu mengambil median. Untuk ukuran kecil, pekerjaan diulang sebanyak <code>ceil(5000 / N)</code> batch dan durasinya dibagi jumlah batch. Pembacaan CSV, persiapan data, HTTP, KPK, dan render tidak ikut terukur. Hasil di bawah direkam pada 13 Desember 2026 pukul 03:57:33 WIB dengan PHP 8.5.7 di Darwin x86_64.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">N pasangan</th>
+<th style="text-align: right;">Iteratif (ms)</th>
+<th style="text-align: right;">Rekursif (ms)</th>
+<th style="text-align: right;">Rekursif / iteratif</th>
+<th>Hasil FPB batch</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0,000134</td>
+<td style="text-align: right;">0,000208</td>
+<td style="text-align: right;">1,56</td>
+<td>Sama</td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">0,001185</td>
+<td style="text-align: right;">0,001872</td>
+<td style="text-align: right;">1,58</td>
+<td>Sama</td>
+</tr>
+<tr>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">0,012176</td>
+<td style="text-align: right;">0,017845</td>
+<td style="text-align: right;">1,47</td>
+<td>Sama</td>
+</tr>
+<tr>
+<td style="text-align: right;">1.000</td>
+<td style="text-align: right;">0,115370</td>
+<td style="text-align: right;">0,174856</td>
+<td style="text-align: right;">1,52</td>
+<td>Sama</td>
+</tr>
+<tr>
+<td style="text-align: right;">5.000</td>
+<td style="text-align: right;">0,593336</td>
+<td style="text-align: right;">1,032648</td>
+<td style="text-align: right;">1,74</td>
+<td>Sama</td>
+</tr>
+<tr>
+<td style="text-align: right;">10.000</td>
+<td style="text-align: right;">1,317997</td>
+<td style="text-align: right;">2,062048</td>
+<td style="text-align: right;">1,56</td>
+<td>Sama</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="Grafik 2. Perbandingan waktu Euclid iteratif dan rekursif (aplikasi PHP)" src="hasil-pengujian/grafik-waktu.svg" /></p>
+<p><em>Grafik 2. Median waktu eksekusi di aplikasi PHP dengan sumbu N linear.</em></p>
+<p>Data lengkapnya ada di <a href="hasil-pengujian/pengukuran.csv">pengukuran.csv</a> dan <a href="hasil-pengujian/pengukuran.json">pengukuran.json</a>, termasuk ketujuh sampel waktu per metode, jumlah batch, checksum, dan metadata lingkungan.</p>
+<h2>6. Analisis Perbandingan (A + B + C)</h2>
+<h3>6.1 Tiga sumber hasil</h3>
+<table>
+<thead>
+<tr>
+<th>Bagian</th>
+<th>Isi</th>
+<th>Bahasa</th>
+<th>Bentuk hasil</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>Algoritma iteratif, rekursif, KPK, dan analisis kompleksitas (bagian 4)</td>
+<td>Python</td>
+<td>Teori O(log) dan kebutuhan memori</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Benchmark pasangan lama rawat dari dataset lengkap (bagian 5.1)</td>
+<td>Python</td>
+<td>Grafik 1 dan tabel waktu</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Aplikasi jadwal kontrol dan benchmark di dalamnya (bagian 3 dan 5.2)</td>
+<td>PHP</td>
+<td>Grafik 2 dan tabel waktu</td>
+</tr>
+</tbody>
+</table>
+<h3>6.2 Kalibrasi: apa yang kami samakan</h3>
+<p>Waktu mentah dari B dan C tidak boleh dijejerkan begitu saja, jadi kami cek empat hal.</p>
+<p><strong>Satuan dan definisi N.</strong> B memakai detik, C memakai milidetik, dan keduanya mendefinisikan N sebagai jumlah pasangan angka. Satuannya tinggal disamakan.</p>
+<p><strong>Asal pasangan angka.</strong> B memakai lama rawat, C memakai interval simulasi. Kalau sebaran angkanya jauh berbeda, waktunya tidak sebanding. Ternyata lama rawat di 55.500 baris berkisar 1 sampai 30 hari (rata-rata 15,51), hampir sama dengan interval simulasi C (6 sampai 30 hari). Operand keduanya sama-sama kecil.</p>
+<p><strong>Cara mengukur.</strong> B mengukur sekali per ukuran dengan <code>time.time()</code> tanpa pemanasan dan median, sedangkan C memakai pemanasan, tujuh pengulangan, dan median. Untuk menyamakan, kami menjalankan metode C di Python (skrip <a href="hasil-pengujian/kalibrasi.py">kalibrasi.py</a>) pada kedua sumber pasangan, dengan fungsi <code>fpb.py</code> yang sama. Dari situ didapat pembanding yang adil: bahasa sama, pengukuran sama, sumber pasangan berbeda.</p>
+<p><strong>Kebenaran hasil.</strong> Semua pasangan yang dipakai pada pengukuran Python (sampai 10.000 pasangan per sumber) menghasilkan FPB yang sama antara iteratif, rekursif, dan <code>math.gcd</code>. Di aplikasi, kebenaran dicek lewat unit test dengan pembanding independen.</p>
+<h3>6.3 Hasil setelah kalibrasi</h3>
+<p>Tabel ini membandingkan rasio waktu rekursif terhadap iteratif. Rasio dipakai karena tidak bergantung pada satuan maupun kecepatan mesin.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">N pasangan</th>
+<th style="text-align: right;">PHP, aplikasi (C)</th>
+<th style="text-align: right;">Python, pasangan lama rawat</th>
+<th style="text-align: right;">Python, pasangan interval simulasi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1,56</td>
+<td style="text-align: right;">1,20</td>
+<td style="text-align: right;">1,29</td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">1,58</td>
+<td style="text-align: right;">1,49</td>
+<td style="text-align: right;">1,50</td>
+</tr>
+<tr>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">1,47</td>
+<td style="text-align: right;">1,63</td>
+<td style="text-align: right;">1,51</td>
+</tr>
+<tr>
+<td style="text-align: right;">1.000</td>
+<td style="text-align: right;">1,52</td>
+<td style="text-align: right;">1,49</td>
+<td style="text-align: right;">1,45</td>
+</tr>
+<tr>
+<td style="text-align: right;">5.000</td>
+<td style="text-align: right;">1,74</td>
+<td style="text-align: right;">1,49</td>
+<td style="text-align: right;">1,58</td>
+</tr>
+<tr>
+<td style="text-align: right;">10.000</td>
+<td style="text-align: right;">1,56</td>
+<td style="text-align: right;">1,49</td>
+<td style="text-align: right;">1,45</td>
+</tr>
+</tbody>
+</table>
+<p>Sumber: <a href="hasil-pengujian/pengukuran.csv">pengukuran.csv</a> untuk PHP dan <a href="hasil-pengujian/kalibrasi-python.csv">kalibrasi-python.csv</a> untuk Python. Pada N = 1 di Python, rasionya paling rendah, kemungkinan karena waktunya hanya beberapa ratus nanodetik sehingga overhead pembacaan jam ikut besar pengaruhnya.</p>
+<p>Hal yang terlihat dari tabel dan hasil sebelumnya:</p>
+<ol>
+<li><strong>Sumber pasangan tidak banyak berpengaruh.</strong> Kolom lama rawat dan interval simulasi hampir sama di Python (sekitar 1,45 sampai 1,63 untuk N dari 10 ke atas). Pilihan C memakai interval simulasi dan pilihan B memakai lama rawat tidak mengubah kesimpulan.</li>
+<li><strong>Arahnya sama di dua bahasa.</strong> PHP menghasilkan 1,47 sampai 1,74 dan Python 1,45 sampai 1,63 (N dari 10 ke atas). Rekursif konsisten lebih lambat, selisihnya sekitar satu setengah kali.</li>
+<li><strong>Grafik B konsisten dengan pengecekan silang.</strong> Grafik 1 menunjukkan rasio sekitar 1,4 pada N = 10.000, sedangkan menjalankan ulang <code>benchmark.py</code> memberi 1,70. Kami juga mengulang metode "sekali ukur" milik B delapan kali pada N yang sama, dan rasionya berkisar 1,41 sampai 1,67. Jadi perbedaan 1,4 dan 1,7 masih wajar sebagai gangguan pengukuran. Grafiknya tidak salah, hanya satu kali ukur tidak cukup untuk menentukan angka tepatnya.</li>
+<li><strong>Pertumbuhan terhadap N hampir linear.</strong> Biaya per pasangan hampir konstan saat N naik: di PHP sekitar 115 sampai 134 nanodetik untuk iteratif, dan di Python sekitar 155 sampai 170 nanodetik (pasangan lama rawat, N dari 10 ke atas). Itu cocok dengan O(N log M) dengan M dibatasi 30. Karena operand kecil, kurva ini mencerminkan jumlah pasangan, bukan kurva logaritmik dari Euclid itu sendiri.</li>
+</ol>
+<p>Waktu mentah antar bahasa tidak kami adu sebagai klaim "PHP lebih cepat dari Python" atau sebaliknya. Implementasi dan runtime-nya berbeda, dan itu bukan tujuan perbandingan ini.</p>
+<h3>6.4 Kenapa iteratif lebih cepat padahal kompleksitasnya sama</h3>
+<p>Satu pasangan angka memerlukan jumlah langkah modulo yang sama di kedua versi, karena rumusnya sama. Bedanya hanya cara mengulang. Versi iteratif memakai satu perulangan dan menukar dua variabel. Versi rekursif membuat pemanggilan fungsi baru di setiap langkah, dan tiap pemanggilan membutuhkan alokasi bingkai di stack serta pengembalian nilai. Biaya tambahan ini konstan per langkah, jadi tidak mengubah O(log), tetapi cukup terukur sebagai selisih sekitar 1,5 kali. Soal kedalaman rekursi, pada skala bilangan 64 bit paling banyak sekitar 90 langkah, jauh di bawah batas rekursi bawaan Python (1.000), jadi rekursif aman dipakai pada skala ini.</p>
+<h3>6.5 Keterbatasan dan perbaikan</h3>
+<ul>
+<li><strong>Pembacaan tanggal di <code>benchmark.py</code> kami perbaiki.</strong> Versi awal hanya mengenali format <code>YYYY-MM-DD</code>, padahal salinan dataset yang dirujuk proyek ini (Marvan-IT) memakai <code>M/D/YYYY</code>. Skrip lama membaca 0 baris tanpa pesan kesalahan karena <code>except</code> kosong menelan semua kegagalan. Sekarang skrip menerima dua format tanggal, mengabaikan baris yang rusak hanya untuk kesalahan yang memang diharapkan, dan berhenti dengan pesan jelas kalau tidak ada baris yang terbaca. Skrip juga menerima lokasi CSV lewat argumen: <code>python benchmark.py path/ke/healthcare_dataset.csv</code>. File CSV lengkap tidak disertakan di repositori (di <code>data/</code> hanya ada sampel 100 baris), jadi harus diunduh sendiri dari tautan di referensi.</li>
+<li><strong>Operand kecil.</strong> Semua pasangan bernilai 1 sampai 30. Kasus terburuk Euclid (bilangan Fibonacci besar) tidak diuji, sehingga kurva logaritmik terhadap besar operand belum terlihat di grafik. Pengujian itu bisa menjadi pengembangan lanjutan.</li>
+<li><strong>Satu mesin, tanpa interval kepercayaan.</strong> Rasio berfluktuasi antar eksekusi, jadi satu angka rasio sebaiknya dibaca sebagai kisaran.</li>
+<li><strong>Dataset sintetis.</strong> Data pasien dan interval hanya konteks simulasi, bukan rekomendasi medis.</li>
+<li><strong>Dua tafsir "siklus".</strong> B menafsirkan siklus sebagai lama rawat, C sebagai interval kontrol simulasi. Keduanya valid untuk menguji algoritma, tetapi hanya C yang memodelkan jadwal kontrol.</li>
+</ul>
+<h3>6.6 Kesimpulan</h3>
+<ol>
+<li><strong>Kelas kompleksitas sama.</strong> Iteratif dan rekursif sama-sama O(log(min(a, b))) per pasangan. Untuk N pasangan dengan operand terbatas, totalnya O(N log M).</li>
+<li><strong>Iteratif lebih hemat.</strong> Dari sisi memori, iteratif O(1) dan rekursif O(log(min(a, b))). Dari sisi waktu, iteratif lebih cepat sekitar 1,4 sampai 1,7 kali di PHP dan Python, dan temuan ini bertahan saat sumber pasangan diganti.</li>
+<li><strong>Rekomendasi.</strong> Untuk aplikasi nyata kami memilih iteratif karena lebih cepat dan memorinya tetap. Rekursif tetap bagus untuk menjelaskan ide algoritma karena bentuknya mengikuti rumus matematikanya langsung, dan pada skala ini kedalaman rekursinya aman.</li>
+<li><strong>Studi kasus.</strong> Interval 6 dan 8 hari menghasilkan FPB 2 dan KPK 24, sehingga kontrol bersama jatuh tiap 24 hari. Kedua metode memberi hasil yang sama pada semua pasangan yang diuji.</li>
+<li><strong>Batas klaim.</strong> Kesimpulan ini berlaku untuk implementasi dan lingkungan pengujian kami, dengan operand kecil. Hasilnya tidak dimaksudkan sebagai rekomendasi jadwal medis ataupun klaim kinerja seluruh sistem rumah sakit.</li>
+</ol>
+<h2>7. Referensi</h2>
+<ol>
+<li>Deskripsi Tugas Besar Analisis Kompleksitas Algoritma, semester ganjil 2026/2027, dokumen tugas dari dosen.</li>
+<li>Kelompok FPB. <a href="https://github.com/sy2hrl/Tubes-AKA-FPB-EUCLID">Tubes-AKA-FPB-EUCLID</a>: <code>fpb.py</code>, <code>benchmark.py</code>, <code>grafik_perbandingan.png</code>, dan aplikasi web.</li>
+<li>Prasad Patil. <a href="https://www.kaggle.com/datasets/prasad22/healthcare-dataset">Healthcare Dataset</a>. Kaggle.</li>
+<li>Marvan-IT. <a href="https://github.com/Marvan-IT/Healthcare-Data-Analysis/blob/020b4a0f975ad08427ef36e0f9501e7eb72aaf74/data/healthcare_dataset.csv">Salinan healthcare_dataset.csv</a>, commit <code>020b4a0f975ad08427ef36e0f9501e7eb72aaf74</code>.</li>
+<li>PHP. <a href="https://www.php.net/manual/en/function.hrtime.php">hrtime</a>, dokumentasi penghitung waktu resolusi tinggi.</li>
+<li>Cormen, T. H., Leiserson, C. E., Rivest, R. L., dan Stein, C. <em>Introduction to Algorithms</em>. Bab 31.2, analisis waktu algoritma Euclid dan teorema Lamé.</li>
+<li>Lamé, G. (1844). Note sur la limite du nombre des divisions dans la recherche du plus grand commun diviseur entre deux nombres entiers. <em>Comptes Rendus de l'Académie des Sciences</em>, 19, 867–870.</li>
+</ol>
+<h2 class="lampiran">Lampiran: Tangkapan layar aplikasi</h2>
+<p>Semua gambar diambil dari aplikasi yang berjalan lokal pada 13 Desember 2026.</p>
+<p><img alt="Gambar 1. Beranda aplikasi" src="screenshot/01-beranda-antarmuka-utama.png" /></p>
+<p><em>Gambar 1. Beranda: akses ke jadwal kontrol, perbandingan waktu, dan dataset.</em></p>
+<p><img alt="Gambar 2. Halaman jadwal kontrol dengan metode rekursif" src="screenshot/07-jadwal-kontrol-rekursif-langkah-euclid.png" /></p>
+<p><em>Gambar 2. Jadwal kontrol P001 dan P002 (interval 6 dan 8 hari) dengan metode rekursif. FPB = 2, KPK = 24 hari, tiga kunjungan mendatang, dan langkah modulo Euclid.</em></p>
+<p><img alt="Gambar 3. Halaman perbandingan waktu" src="screenshot/08-perbandingan-waktu-input-tabel-grafik.png" /></p>
+<p><em>Gambar 3. Perbandingan waktu: input ukuran N, grafik, dan tabel. Angka di gambar ini berasal dari satu kali eksekusi saat tangkapan layar diambil, jadi tidak sama dengan tabel di bagian 5.2.</em></p>
+<p><img alt="Gambar 4. Halaman dataset pasien" src="screenshot/09-dataset-pasien.png" /></p>
+<p><em>Gambar 4. Dataset pasien: 100 sampel dengan pencarian dan interval simulasi.</em></p></body></html>

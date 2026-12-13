@@ -113,13 +113,13 @@ Kode Python kelompok ada di `fpb.py` dan dijalankan dengan `python fpb.py`. Apli
 | Lokasi | Isi |
 | --- | --- |
 | `fpb.py` | FPB iteratif, FPB rekursif, dan KPK dalam Python |
-| `benchmark.py` | Benchmark Python kelompok yang menghasilkan `grafik_perbandingan.png` |
+| `benchmark.py` | Benchmark Python kelompok yang menghasilkan `grafik_perbandingan.png`; jalankan dengan `python benchmark.py path/ke/healthcare_dataset.csv` |
 | `aplikasi/` | Aplikasi Laravel dan React untuk studi kasus (bagian C) |
 | `data/` | Sampel 100 baris Healthcare Dataset, catatan sumber, dan pemetaan interval |
-| `laporan/` | Laporan bagian C, screenshot, kredit aset visual, dan contoh hasil pengukuran |
+| `laporan/` | Laporan akhir, laporan bagian C, analisis perbandingan, screenshot, kredit aset, dan hasil pengukuran |
 | `docs/media/` | GIF demo yang dipakai pada README ini |
 
-Repositori ini belum memuat laporan tertulis bagian A dan B saat README ini ditulis. Selain `benchmark.py`, aplikasi juga punya pengukuran waktu sendiri, dijelaskan pada bagian Dataset dan pengukuran. `benchmark.py` membaca `healthcare_dataset.csv` lengkap yang tidak disertakan di repositori (folder `data/` hanya berisi sampel 100 baris).
+Laporan akhir tujuh bagian ada di [laporan/Laporan-Akhir.md](laporan/Laporan-Akhir.md) (juga dalam [PDF](laporan/Laporan-Akhir.pdf)). Bagian lainnya di folder `laporan/` adalah sumber penyusunnya: [Bagian-C-Studi-Kasus](laporan/Bagian-C-Studi-Kasus.md) dan [Analisis-Perbandingan](laporan/Analisis-Perbandingan.md).
 
 ## Menjalankan aplikasi
 

@@ -1,24 +1,38 @@
 import csv
+import sys
 import time
 from datetime import datetime
 import matplotlib.pyplot as plt
 from fpb import fpb_interatif, fpb_rekursif, kpk
 
+FORMAT_TANGGAL = ('%Y-%m-%d', '%m/%d/%Y')
+
+def baca_tanggal(teks):
+    for format_tanggal in FORMAT_TANGGAL:
+        try:
+            return datetime.strptime(teks, format_tanggal)
+        except ValueError:
+            continue
+    raise ValueError(f"Format tanggal tidak dikenali: {teks}")
+
 def baca_dataset(filepath):
-   
+
     siklus_list = []
 
     with open(filepath, 'r') as file:
         reader = csv.DictReader(file)
         for row in reader:
             try:
-                admission = datetime.strptime(row['Date of Admission'], '%Y-%m-%d')
-                discharge = datetime.strptime(row['Discharge Date'], '%Y-%m-%d')
-                selisih = abs((discharge - admission).days)
-                siklus = max(selisih, 1)
-                siklus_list.append(siklus)
-            except:
+                admission = baca_tanggal(row['Date of Admission'])
+                discharge = baca_tanggal(row['Discharge Date'])
+            except (KeyError, ValueError):
                 continue
+            selisih = abs((discharge - admission).days)
+            siklus = max(selisih, 1)
+            siklus_list.append(siklus)
+
+    if not siklus_list:
+        raise SystemExit(f"Tidak ada baris yang bisa dibaca dari {filepath}. Periksa nama kolom dan format tanggal.")
 
     return siklus_list
 
@@ -40,7 +54,7 @@ def ukur_waktu(fungsi_fpb, data):
     return selesai - mulai
 
 print("Membaca dataset...")
-siklus_list = baca_dataset('healthcare_dataset.csv')
+siklus_list = baca_dataset(sys.argv[1] if len(sys.argv) > 1 else 'healthcare_dataset.csv')
 print(f"Total data pasien: {len(siklus_list)}")
 print(f"Contoh siklus (5 pertama): {siklus_list[:5]} hari")
 print(f"Maksimal pasangan yang bisa dibuat: {len(siklus_list) // 2}")
