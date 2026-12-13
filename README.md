@@ -173,4 +173,6 @@ Pengujian mencakup pembanding pencarian pembagi independen, kasus nol dan bilang
 
 [Bagian C: deskripsi studi kasus dan kesimpulan](laporan/Bagian-C-Studi-Kasus.md) dilengkapi tabel, grafik, metode pengukuran, dan data mentah (tersedia juga dalam [PDF](laporan/Bagian-C-Studi-Kasus.pdf)). Berkas ini merupakan kontribusi bagian C untuk digabungkan ke laporan kelompok.
 
+[Analisis perbandingan A, B, dan C](laporan/Analisis-Perbandingan.md) menyamakan (mengkalibrasi) hasil teori, benchmark Python, dan aplikasi PHP sebelum menarik kesimpulan (tersedia juga dalam [PDF](laporan/Analisis-Perbandingan.pdf)). Skrip pengecekan silangnya ada di [laporan/hasil-pengujian/kalibrasi.py](laporan/hasil-pengujian/kalibrasi.py).
+
 Foto dan peta disimpan lokal. Pembuat, sumber, dan lisensinya dicatat di [Sumber Aset](laporan/Sumber-Aset.md).
