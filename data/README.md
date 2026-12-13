@@ -21,3 +21,7 @@ Tanggal acuan bersama adalah input tersendiri; tanggal masuk/keluar rumah sakit 
 ## Pasangan untuk benchmark
 
 Pasangan memakai interval pasien berurutan: P001–P002, P002–P003, sampai P100–P001. Setelah itu urutan diulang. Dengan demikian, N menyatakan jumlah perhitungan pasangan, bukan jumlah pasien unik. Data disiapkan sebelum timer dijalankan.
+
+## Dataset lengkap untuk benchmark Python
+
+`benchmark.py` dan `laporan/hasil-pengujian/kalibrasi.py` membaca `healthcare_dataset.csv` lengkap (55.500 baris) dari salinan yang sama, bukan sampel 100 baris di folder ini. Berkas lengkap tidak disimpan di repositori. SHA-256 salinan yang dipakai untuk kalibrasi: `68d5c3c9cf7bc752fb6beb73d9990eb80284773935be08bf8d9e9eb760cf6d4f`. Salinan ini memakai format tanggal `M/D/YYYY`, dan kedua skrip menerima format itu maupun `YYYY-MM-DD`.

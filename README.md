@@ -113,12 +113,13 @@ Kode Python kelompok ada di `fpb.py` dan dijalankan dengan `python fpb.py`. Apli
 | Lokasi | Isi |
 | --- | --- |
 | `fpb.py` | FPB iteratif, FPB rekursif, dan KPK dalam Python |
+| `benchmark.py` | Benchmark Python kelompok yang menghasilkan `grafik_perbandingan.png`; jalankan dengan `python benchmark.py path/ke/healthcare_dataset.csv` |
 | `aplikasi/` | Aplikasi Laravel dan React untuk studi kasus (bagian C) |
 | `data/` | Sampel 100 baris Healthcare Dataset, catatan sumber, dan pemetaan interval |
-| `laporan/` | Laporan bagian C, screenshot, kredit aset visual, dan contoh hasil pengukuran |
+| `laporan/` | Laporan akhir, laporan bagian C, analisis perbandingan, screenshot, kredit aset, dan hasil pengukuran |
 | `docs/media/` | GIF demo yang dipakai pada README ini |
 
-Bagian A (laporan algoritma) dan bagian B (pengukuran serta grafik terpisah) belum digabung ke repositori ini saat README ini ditulis. Aplikasi sudah memuat pengukuran waktu sendiri, dijelaskan pada bagian Dataset dan pengukuran.
+Laporan akhir tujuh bagian ada di [laporan/Laporan-Akhir.md](laporan/Laporan-Akhir.md) (juga dalam [PDF](laporan/Laporan-Akhir.pdf)). Bagian lainnya di folder `laporan/` adalah sumber penyusunnya: [Bagian-C-Studi-Kasus](laporan/Bagian-C-Studi-Kasus.md) dan [Analisis-Perbandingan](laporan/Analisis-Perbandingan.md).
 
 ## Menjalankan aplikasi
 
@@ -171,5 +172,7 @@ Pengujian mencakup pembanding pencarian pembagi independen, kasus nol dan bilang
 ## Laporan dan sumber visual
 
 [Bagian C: deskripsi studi kasus dan kesimpulan](laporan/Bagian-C-Studi-Kasus.md) dilengkapi tabel, grafik, metode pengukuran, dan data mentah (tersedia juga dalam [PDF](laporan/Bagian-C-Studi-Kasus.pdf)). Berkas ini merupakan kontribusi bagian C untuk digabungkan ke laporan kelompok.
+
+[Analisis perbandingan A, B, dan C](laporan/Analisis-Perbandingan.md) menyamakan (mengkalibrasi) hasil teori, benchmark Python, dan aplikasi PHP sebelum menarik kesimpulan (tersedia juga dalam [PDF](laporan/Analisis-Perbandingan.pdf)). Skrip pengecekan silangnya ada di [laporan/hasil-pengujian/kalibrasi.py](laporan/hasil-pengujian/kalibrasi.py).
 
 Foto dan peta disimpan lokal. Pembuat, sumber, dan lisensinya dicatat di [Sumber Aset](laporan/Sumber-Aset.md).

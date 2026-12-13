@@ -1,0 +1,58 @@
+{
+  "direkam": "2026-12-13T11:06:18+00:00",
+  "python": "3.11.15",
+  "sistem": "Darwin",
+  "arsitektur": "x86_64",
+  "berkas_data": "healthcare_dataset.csv",
+  "sha256_data": "68d5c3c9cf7bc752fb6beb73d9990eb80284773935be08bf8d9e9eb760cf6d4f",
+  "baris_terbaca": 55500,
+  "lama_rawat_min": 1,
+  "lama_rawat_maks": 30,
+  "lama_rawat_rata_rata": 15.51,
+  "semua_hasil_cocok_dengan_math_gcd": true,
+  "pengulangan": 7,
+  "ukur_sekali_n10000": [
+    {
+      "iteratif_s": 0.0017518997192382812,
+      "rekursif_s": 0.002777099609375,
+      "rasio": 1.5851932498639085
+    },
+    {
+      "iteratif_s": 0.0017080307006835938,
+      "rekursif_s": 0.002724885940551758,
+      "rasio": 1.5953378001116694
+    },
+    {
+      "iteratif_s": 0.0018548965454101562,
+      "rekursif_s": 0.0028460025787353516,
+      "rasio": 1.534318766066838
+    },
+    {
+      "iteratif_s": 0.0018131732940673828,
+      "rekursif_s": 0.0025658607482910156,
+      "rasio": 1.415121630506246
+    },
+    {
+      "iteratif_s": 0.0018160343170166016,
+      "rekursif_s": 0.0025682449340820312,
+      "rasio": 1.4142050676119207
+    },
+    {
+      "iteratif_s": 0.0017168521881103516,
+      "rekursif_s": 0.002718210220336914,
+      "rasio": 1.5832523260658242
+    },
+    {
+      "iteratif_s": 0.0019593238830566406,
+      "rekursif_s": 0.0027878284454345703,
+      "rasio": 1.4228522754928206
+    },
+    {
+      "iteratif_s": 0.0016939640045166016,
+      "rekursif_s": 0.002835988998413086,
+      "rasio": 1.6741731175228711
+    }
+  ],
+  "ukur_sekali_rasio_min": 1.4142050676119207,
+  "ukur_sekali_rasio_maks": 1.6741731175228711
+}
